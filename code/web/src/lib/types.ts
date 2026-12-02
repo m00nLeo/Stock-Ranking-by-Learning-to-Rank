@@ -114,5 +114,5 @@ export const NGANH_HOP_LE = [
   "Tiêu dùng không thiết yếu",
   "Tiện ích",
   "Tài chính",
-  "Thiết yếu",
+  "thiết yếu",
 ] as const;

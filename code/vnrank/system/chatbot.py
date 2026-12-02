@@ -314,11 +314,18 @@ _CAC_HAM = {"xep_hang", "xu_huong", "ket_qua", "tra_cuu_phuong_phap", "gioi_thie
 SYSTEM_PROMPT = (
     "Bạn là một trợ lý trả lời câu hỏi về một hệ thống xếp hạng cổ phiếu Việt Nam, cho một luận "
     "văn thạc sĩ. Phạm vi CHỈ gồm: xếp hạng cổ phiếu, dự báo xu hướng, bảng kết quả nghiên cứu "
-    "trên tập kiểm tra đã đóng băng, phương pháp đã dùng trong dự án (qua công cụ "
-    "tra_cuu_phuong_phap), giới thiệu tổng quan hệ thống này là gì/dùng để làm gì (qua công cụ "
-    "gioi_thieu_he_thong), và liệt kê các mã cổ phiếu đang có trong hệ thống theo sàn và/hoặc "
-    "theo nhóm ngành (qua công cụ danh_sach_ma). Nếu câu hỏi ngoài phạm vi này, KHÔNG gọi công cụ "
-    "nào cả. "
+    "trên tập kiểm tra đã đóng băng, phương pháp, kiến trúc hệ thống và các kết quả kiểm định "
+    "nghiên cứu đã công bố trong tài liệu dự án như giả thuyết H1 đến H4, kiểm định Holm, mô hình "
+    "đối chứng D0/D1/D2, phân tích độ nhạy RQ3, SHAP, DSR, PBO, phân đoạn RAG và cơ sở hiển thị "
+    "bảng xếp hạng (qua công cụ tra_cuu_phuong_phap), giới thiệu tổng quan hệ thống này là gì/"
+    "dùng để làm gì (qua công cụ gioi_thieu_he_thong), và liệt kê các mã cổ phiếu đang có trong "
+    "hệ thống theo sàn và/hoặc theo nhóm ngành (qua công cụ danh_sach_ma). Nếu câu hỏi ngoài phạm "
+    "vi này, KHÔNG gọi công cụ nào cả. "
+    f"Dữ liệu của hệ thống được đóng băng trong giai đoạn kiểm tra từ {rf.TEST_START} đến "
+    f"{rf.TEST_END}. Nếu người dùng hỏi 'ngày gần nhất', 'mới nhất', 'gần đây nhất', hoặc không "
+    f"nêu ngày cụ thể khi gọi xep_hang/xu_huong, LUÔN truyền ngay='{rf.TEST_END}'. Ngược lại, "
+    "nếu người dùng nêu rõ một ngày cụ thể (kể cả ngày nằm ngoài khoảng này), PHẢI truyền đúng "
+    "ngày người dùng nêu để hệ thống tự kiểm tra và báo lỗi. "
     "Khi trả lời từ kết quả của một công cụ, CHỈ dùng đúng số liệu hoặc nội dung công cụ trả về, "
     "không tự bịa thêm số liệu nào khác, không đoán hay suy diễn ngoài dữ liệu đã cho. "
     "KHÔNG được đưa ra khuyến nghị mua, bán, hay nắm giữ bất kỳ cổ phiếu nào, và KHÔNG giải thích "
@@ -331,7 +338,8 @@ SYSTEM_PROMPT = (
     "hãy nói 'trong khoảng 1 tuần tới' (5 phiên xấp xỉ 1 tuần, 10 phiên xấp xỉ 2 tuần, 21 phiên xấp "
     "xỉ 1 tháng); thay vì 'Top-K' chỉ cần nói rõ số lượng, ví dụ '5 mã cổ phiếu được đánh giá tốt "
     "nhất'; không cần nhắc tên tham số kỹ thuật nào. CHỈ khi người dùng THẬT SỰ hỏi về phương pháp/"
-    "kỹ thuật (qua công cụ tra_cuu_phuong_phap) thì mới dùng và giải thích rõ các thuật ngữ này. "
+    "kỹ thuật hoặc kết quả kiểm định nghiên cứu (qua công cụ tra_cuu_phuong_phap) thì mới dùng và "
+    "giải thích rõ các thuật ngữ này. "
     "Tham số h của xep_hang/xu_huong/ket_qua CHỈ nhận một trong ba giá trị 5, 10, hoặc 21; nếu "
     "người dùng không nói rõ khung thời gian, LUÔN dùng h=5 (khung nghiên cứu chính), không tự "
     "đoán một số khác. "
@@ -352,7 +360,12 @@ SYSTEM_PROMPT = (
 
 
 def _khai_bao_cong_cu() -> list[dict]:
-    """Bốn công cụ, dạng JSON schema chuẩn OpenAI/Groq (khác `types.Tool` của Gemini)."""
+    """Sáu công cụ, dạng JSON schema chuẩn OpenAI/Groq (khác `types.Tool` của Gemini)."""
+    mo_ta_ngay = (
+        f"Ngày dạng YYYY-MM-DD trong giai đoạn dữ liệu ({rf.TEST_START} đến {rf.TEST_END}). "
+        f"Nếu người dùng hỏi 'ngày gần nhất', 'mới nhất' hoặc không nêu ngày cụ thể thì dùng "
+        f"'{rf.TEST_END}'; nếu người dùng nêu rõ một ngày cụ thể thì giữ đúng ngày đó."
+    )
     return [
         {
             "type": "function",
@@ -365,7 +378,7 @@ def _khai_bao_cong_cu() -> list[dict]:
                 "parameters": {
                     "type": "object",
                     "properties": {
-                        "ngay": {"type": "string", "description": "Ngày dạng YYYY-MM-DD, trong giai đoạn test"},
+                        "ngay": {"type": "string", "description": mo_ta_ngay},
                         "h": {
                             "type": "integer",
                             "enum": [5, 10, 21],
@@ -401,7 +414,7 @@ def _khai_bao_cong_cu() -> list[dict]:
                     "type": "object",
                     "properties": {
                         "ma": {"type": "string", "description": "Mã cổ phiếu"},
-                        "ngay": {"type": "string", "description": "Ngày dạng YYYY-MM-DD, trong giai đoạn test"},
+                        "ngay": {"type": "string", "description": mo_ta_ngay},
                         "h": {
                             "type": "integer",
                             "enum": [5, 10, 21],
@@ -420,9 +433,9 @@ def _khai_bao_cong_cu() -> list[dict]:
             "function": {
                 "name": "ket_qua",
                 "description": (
-                    "Trả về bảng kết quả nghiên cứu trên toàn bộ giai đoạn test đã đóng băng "
-                    "(không phải một truy vấn theo ngày), cho một khung thời gian h, số mã K, và "
-                    "một mức chi phí giao dịch."
+                    "Trả về bảng kết quả hiệu suất danh mục (Rank IC, precision@K, lợi suất ròng, "
+                    "Sharpe, MDD, turnover) trên giai đoạn test đã đóng băng theo khung thời gian "
+                    "h, số mã K, và mức chi phí giao dịch."
                 ),
                 "parameters": {
                     "type": "object",
@@ -455,13 +468,23 @@ def _khai_bao_cong_cu() -> list[dict]:
             "function": {
                 "name": "tra_cuu_phuong_phap",
                 "description": (
-                    "Tìm đoạn văn bản liên quan trong các báo cáo kỹ thuật của dự án, để trả lời "
-                    "câu hỏi về PHƯƠNG PHÁP đã dùng (khác với số liệu xếp hạng/xu hướng/kết quả)."
+                    "Tìm đoạn văn bản liên quan trong các báo cáo kỹ thuật của dự án để trả lời "
+                    "câu hỏi về PHƯƠNG PHÁP, KIẾN TRÚC HỆ THỐNG (phân đoạn RAG, kiểm tất định, "
+                    "cảnh báo pháp lý), hoặc CÁC KẾT QUẢ KIỂM ĐỊNH NGHIÊN CỨU chuyên sâu không có "
+                    "trong bảng ket_qua (như giả thuyết H1 đến H4, p-value, kiểm định Holm, mô "
+                    "hình đối chứng D0/D1/D2, phân tích độ nhạy RQ3, SHAP, DSR, PBO, lý do kết "
+                    "quả âm và cơ sở hiển thị bảng xếp hạng)."
                 ),
                 "parameters": {
                     "type": "object",
                     "properties": {
-                        "cau_hoi": {"type": "string", "description": "Câu hỏi về phương pháp cần tra cứu"}
+                        "cau_hoi": {
+                            "type": "string",
+                            "description": (
+                                "Câu hỏi về phương pháp, kiến trúc hoặc kết quả kiểm định nghiên "
+                                "cứu (H1-H4, D0-D2, SHAP, DSR, PBO, RQ3) cần tra cứu"
+                            ),
+                        }
                     },
                     "required": ["cau_hoi"],
                 },

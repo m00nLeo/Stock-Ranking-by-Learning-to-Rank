@@ -871,3 +871,37 @@ def test_ghi_log_mot_dong_moi_luot(tmp_path):
         "dau_ra_hien_thi", "phien_ban_llm", "roi_ve_bang_mau",
     }
     assert d0["phien_ban_llm"] == cb.TEN_MODEL
+
+
+# --- Vá định tuyến bản live: ngày gần nhất + phạm vi RAG gồm H1-H4/D0-D2/SHAP/DSR/PBO --------
+
+
+def test_khai_bao_cong_cu_va_prompt_co_moc_ngay_va_pham_vi_rag_kiem_dinh():
+    """Đảm bảo LLM biết mốc cuối giai đoạn test cho 'ngày gần nhất' và biết tra_cuu_phuong_phap
+    phục vụ cả DSR/PBO, H1-H4, D0-D2, SHAP, RQ3 (tránh từ chối nhầm như phát hiện khi test live)."""
+    assert rf.TEST_START in cb.SYSTEM_PROMPT
+    assert rf.TEST_END in cb.SYSTEM_PROMPT
+    for tu_khoa in ("DSR", "PBO", "SHAP", "D0", "H1"):
+        assert tu_khoa in cb.SYSTEM_PROMPT
+
+    cong_cu = {c["function"]["name"]: c["function"] for c in cb._khai_bao_cong_cu()}
+    assert rf.TEST_END in cong_cu["xep_hang"]["parameters"]["properties"]["ngay"]["description"]
+    assert rf.TEST_END in cong_cu["xu_huong"]["parameters"]["properties"]["ngay"]["description"]
+
+    mo_ta_rag = cong_cu["tra_cuu_phuong_phap"]["description"]
+    assert "khác với số liệu xếp hạng/xu hướng/kết quả" not in mo_ta_rag
+    for tu_khoa in ("DSR", "PBO", "SHAP", "D0", "H1", "RQ3"):
+        assert tu_khoa in mo_ta_rag
+
+
+def test_rag_that_giu_nguyen_so_dsr_pbo_va_h3_d0_sau_khi_don():
+    """Xác nhận đường đi RAG thật + bộ dọn tham chiếu giữ đủ số DSR/PBO và tên D0/H3 cho LLM."""
+    cb._INDEX_RAG = None
+    kq_dsr = cb._dinh_dang_rag(cb.tra_cuu_phuong_phap("Kết quả DSR và PBO của mô hình L1 và A1 là bao nhiêu?"))
+    assert "0,156" in kq_dsr and "0,486" in kq_dsr
+
+    kq_h3 = cb._dinh_dang_rag(
+        cb.tra_cuu_phuong_phap("Kết quả kiểm định giả thuyết H3 so với mô hình đối chứng D0 như thế nào?")
+    )
+    assert "H3" in kq_h3 and "D0" in kq_h3
+
