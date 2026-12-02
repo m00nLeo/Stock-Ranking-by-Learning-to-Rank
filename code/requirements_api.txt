@@ -1,0 +1,17 @@
+# requirements_api.txt — phụ thuộc NHẸ riêng cho backend phục vụ (`vnrank/api/app.py`), dùng khi
+# đóng gói backend web demo (Dockerfile, deploy lên Render.com). KHÔNG dùng để chạy toàn bộ `code/`
+# (đường ống nghiên cứu, S3/S4/S8, `scripts/xuat_artefact_phuc_vu.py`) — các việc đó vẫn cần
+# `requirements.txt` đầy đủ (lightgbm/xgboost/scikit-learn). Backend phục vụ chỉ ĐỌC artefact đã
+# xuất sẵn (CSV), không
+# tính toán mô hình, nên không cần các thư viện ML nặng — xem `ke_hoach_trien_khai_web_demo.md`.
+#
+# Phiên bản lấy từ `requirements.lock.txt` hiện có (đã cài qua gradio, đã xác nhận chạy được trong
+# `code/.venv`), để tái lập đúng cùng một bộ, không đoán phiên bản mới.
+
+fastapi==0.162.5
+uvicorn==0.54.0
+pydantic==2.14.3
+pandas==2.2.3
+numpy==1.26.4
+PyYAML==6.0.2
+groq==1.7.0

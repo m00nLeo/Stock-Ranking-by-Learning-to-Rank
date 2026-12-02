@@ -20,9 +20,13 @@ $K \\in \\{5, 10, 20\\}$ x mức chi phí $\\in \\{$thấp, cơ sở, cao$\\}$.
      `loi_suat_nam_hoa_rong`/`sharpe_rong`/`mdd` của B0 tính trên lợi suất GỘP (trước chi phí), GIỐNG
      NHAU ở cả ba mức `muc_chi_phi` (không phải lỗi, là hệ quả tất yếu của việc dùng đúng hàm đã chỉ
      định — nêu rõ để không hiểu nhầm là thiếu sót).
-2. **A1 chỉ thật ở $h=5$** (D107, 4.13) — `ket_qua(h=10 hoặc 21, ...)` báo lỗi toàn bộ, giống hệt
-   `xep_hang`/`xu_huong` (xem `read_functions.ket_qua`, sửa kèm D113-S8) — module này CHỈ dựng bảng
-   cho $h=5$ (27 dòng: 3 cấu hình × 3 $K$ × 3 mức chi phí).
+2. [SỬA, D144, 26/11/2026] **A1 nay dựng được ở cả $h \\in \\{5, 10, 21\\}$** — ban đầu A1 chỉ thật ở
+   $h=5$ (D107, 4.13) vì bước nghiên cứu chính (H4, 4.13) chỉ kiểm định ở $h=5$. Theo góp ý giảng
+   viên (D144), hệ thống MINH HỌA nay dựng bảng kết quả cho cả ba $h$ (vẫn 27 dòng MỖI $h$: 3 cấu
+   hình × 3 $K$ × 3 mức chi phí) — đây CHỈ LÀ MỞ RỘNG GIAO DIỆN, KHÔNG PHẢI tái mở kết luận H4 chính
+   thức (hiệu chỉnh Holm, DSR/PBO vẫn chỉ dựa trên $h=5$ như đã báo cáo và gửi giảng viên — xem
+   `decision_log.md` D144). `build_system_results_table` nay nhận `h` làm tham số tường minh thay vì
+   luôn dùng hằng số `A1_HORIZON`.
 
 $B2$ = momentum cửa sổ 21 phiên, skip=0 — baseline tín hiệu tốt nhất xác nhận bằng dữ liệu thật ở
 D109 (Rank IC validation cao nhất trong B2-B4 ở cả ba $h$, cấu hình đóng băng
@@ -98,48 +102,53 @@ def _b0_precision_at_k(labels_h5: pd.DataFrame, universe: pd.DataFrame, splits: 
 
 
 def _b0_returns_at_rebalance(
-    labels_h5: pd.DataFrame, universe: pd.DataFrame, rebalance_dates: list
+    labels_h: pd.DataFrame, universe: pd.DataFrame, h: int, rebalance_dates: list
 ) -> list[float]:
-    eq = equal_weight_portfolio_returns(labels_h5, universe, A1_HORIZON)
+    eq = equal_weight_portfolio_returns(labels_h, universe, h)
     return [float(eq[d]) for d in rebalance_dates if d in eq.index and eq[d] == eq[d]]
 
 
 def build_system_results_table(
     l1_test: pd.DataFrame,
     t2_a1: pd.DataFrame,
-    labels_h5: pd.DataFrame,
+    labels_h: pd.DataFrame,
     universe: pd.DataFrame,
     splits: pd.DataFrame,
     momentum_scores: pd.DataFrame,
     rebalance_dates: list,
     config: dict,
+    h: int = A1_HORIZON,
 ) -> pd.DataFrame:
-    """Dựng bảng 27 dòng (3 cấu hình × $K \\in \\{5,10,20\\}$ × mức chi phí) cho `ket_qua(h=5, ...)`.
+    """Dựng bảng 27 dòng (3 cấu hình × $K \\in \\{5,10,20\\}$ × mức chi phí) cho `ket_qua(h, ...)`.
 
-    `l1_test`: date, symbol, score (điểm L1 test, $h=5$ — TÁI DÙNG từ nơi gọi, không tính lại).
-    `t2_a1`: date, symbol, p_diff ($\\hat p^{+}-\\hat p^{-}$ của T2 test, $h=5$ — TÁI DÙNG tương tự).
-    `labels_h5`: nhãn $h=5$ (cột `r`, `r_excess`). `universe`: `universe_daily.csv`. `momentum_scores`:
+    [SỬA, D144] `h` nay là tham số tường minh (mặc định `A1_HORIZON=5` để không phá các lời gọi cũ),
+    thay vì luôn ép về hằng số `A1_HORIZON` — cho phép dựng bảng ở `h=10`/`h=21` (mở rộng giao diện
+    minh họa, KHÔNG phải tái mở kết luận H4 chính thức, xem docstring đầu file).
+
+    `l1_test`: date, symbol, score (điểm L1 test, đúng `h` — TÁI DÙNG từ nơi gọi, không tính lại).
+    `t2_a1`: date, symbol, p_diff ($\\hat p^{+}-\\hat p^{-}$ của T2 test, đúng `h` — TÁI DÙNG tương tự).
+    `labels_h`: nhãn đúng `h` (cột `r`, `r_excess`). `universe`: `universe_daily.csv`. `momentum_scores`:
     date, symbol, score — điểm B2 (TÁI DÙNG, xem `momentum_test_scores`; nhận làm tham số thay vì tự
     đọc giá thật bên trong, để hàm này kiểm được bằng dữ liệu tổng hợp nhỏ)."""
     k_hop_le = sorted({config["trend_integration"]["K"], *config["trend_integration"]["K_sensitivity"]})
     top_m = config["trend_integration"]["top_M"]
 
-    rank_ic_a1 = rank_ic_mean_under_filter(l1_test[["date", "symbol", "score"]], labels_h5, splits)
-    rank_ic_b2 = rank_ic_mean_under_filter(momentum_scores, labels_h5, splits)
+    rank_ic_a1 = rank_ic_mean_under_filter(l1_test[["date", "symbol", "score"]], labels_h, splits)
+    rank_ic_b2 = rank_ic_mean_under_filter(momentum_scores, labels_h, splits)
     rank_ic_b0 = 0.0  # xem quyết định 1, docstring đầu file
 
-    prec_b0 = _b0_precision_at_k(labels_h5, universe, splits)
-    b0_returns = _b0_returns_at_rebalance(labels_h5, universe, rebalance_dates)
+    prec_b0 = _b0_precision_at_k(labels_h, universe, splits)
+    b0_returns = _b0_returns_at_rebalance(labels_h, universe, h, rebalance_dates)
 
     rows = []
     for k in k_hop_le:
         a1_selected = two_stage_select(
             l1_test[["date", "symbol", "score"]], t2_a1[["date", "symbol", "p_diff"]], "p_diff", top_m, k
         )
-        prec_a1 = precision_at_k_for_selection(a1_selected, labels_h5, k)
+        prec_a1 = precision_at_k_for_selection(a1_selected, labels_h, k)
         prec_a1_mean = float(prec_a1.mean()) if len(prec_a1) else float("nan")
 
-        merged_b2 = momentum_scores.merge(labels_h5[["date", "symbol", "r_excess"]], on=["date", "symbol"], how="inner")
+        merged_b2 = momentum_scores.merge(labels_h[["date", "symbol", "r_excess"]], on=["date", "symbol"], how="inner")
         merged_b2 = merged_b2.merge(splits, on="date", how="inner")
         test_b2 = merged_b2[merged_b2["split"] == "test"].dropna(subset=["r_excess"])
         prec_b2_series = precision_at_k_by_day(test_b2["date"], test_b2["score"].to_numpy(), test_b2["r_excess"].to_numpy(), k)
@@ -148,30 +157,30 @@ def build_system_results_table(
         for muc_chi_phi in MUC_CHI_PHI_HOP_LE:
             c_buy, c_sell = _costs_for_level(muc_chi_phi, config)
 
-            ret_a1 = preselected_portfolio_returns(a1_selected, labels_h5, rebalance_dates, k, c_buy, c_sell)
-            ret_b2 = top_k_portfolio_returns(momentum_scores, labels_h5, rebalance_dates, k, c_buy, c_sell)
+            ret_a1 = preselected_portfolio_returns(a1_selected, labels_h, rebalance_dates, k, c_buy, c_sell)
+            ret_b2 = top_k_portfolio_returns(momentum_scores, labels_h, rebalance_dates, k, c_buy, c_sell)
 
             rows.append({
-                "h": A1_HORIZON, "K": k, "muc_chi_phi": muc_chi_phi, "cau_hinh": "A1",
+                "h": h, "K": k, "muc_chi_phi": muc_chi_phi, "cau_hinh": "A1",
                 "rank_ic": rank_ic_a1, "precision_at_k": prec_a1_mean,
-                "loi_suat_nam_hoa_rong": annualized_net_return(ret_a1["r_net"].to_numpy(), A1_HORIZON),
-                "sharpe_rong": sharpe_annualized(ret_a1["r_net"].to_numpy(), A1_HORIZON),
+                "loi_suat_nam_hoa_rong": annualized_net_return(ret_a1["r_net"].to_numpy(), h),
+                "sharpe_rong": sharpe_annualized(ret_a1["r_net"].to_numpy(), h),
                 "mdd": max_drawdown(ret_a1["r_net"].to_numpy()),
                 "turnover": float((ret_a1["turnover_buy"] + ret_a1["turnover_sell"]).mean()) if len(ret_a1) else float("nan"),
             })
             rows.append({
-                "h": A1_HORIZON, "K": k, "muc_chi_phi": muc_chi_phi, "cau_hinh": "B0",
+                "h": h, "K": k, "muc_chi_phi": muc_chi_phi, "cau_hinh": "B0",
                 "rank_ic": rank_ic_b0, "precision_at_k": prec_b0,
-                "loi_suat_nam_hoa_rong": annualized_net_return(b0_returns, A1_HORIZON),
-                "sharpe_rong": sharpe_annualized(b0_returns, A1_HORIZON),
+                "loi_suat_nam_hoa_rong": annualized_net_return(b0_returns, h),
+                "sharpe_rong": sharpe_annualized(b0_returns, h),
                 "mdd": max_drawdown(b0_returns),
                 "turnover": 0.0,
             })
             rows.append({
-                "h": A1_HORIZON, "K": k, "muc_chi_phi": muc_chi_phi, "cau_hinh": "B2",
+                "h": h, "K": k, "muc_chi_phi": muc_chi_phi, "cau_hinh": "B2",
                 "rank_ic": rank_ic_b2, "precision_at_k": prec_b2_mean,
-                "loi_suat_nam_hoa_rong": annualized_net_return(ret_b2["r_net"].to_numpy(), A1_HORIZON),
-                "sharpe_rong": sharpe_annualized(ret_b2["r_net"].to_numpy(), A1_HORIZON),
+                "loi_suat_nam_hoa_rong": annualized_net_return(ret_b2["r_net"].to_numpy(), h),
+                "sharpe_rong": sharpe_annualized(ret_b2["r_net"].to_numpy(), h),
                 "mdd": max_drawdown(ret_b2["r_net"].to_numpy()),
                 "turnover": float((ret_b2["turnover_buy"] + ret_b2["turnover_sell"]).mean()) if len(ret_b2) else float("nan"),
             })

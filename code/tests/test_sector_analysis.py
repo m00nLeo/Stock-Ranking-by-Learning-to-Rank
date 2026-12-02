@@ -38,6 +38,56 @@ def test_build_sector_mapping_from_vietstock_merges_files_and_excludes_funds(tmp
     assert set(mapping["symbol"]) == {"AAA", "BBB"}  # quỹ ETF đã bị loại
     assert mapping.set_index("symbol").loc["AAA", "sector"] == "Tài chính"
     assert mapping.set_index("symbol").loc["BBB", "sector"] == "Công nghệ thông tin"
+    assert mapping.set_index("symbol").loc["AAA", "company"] == "CTCP A"
+
+
+def _write_sector_csv(path, sector, rows):
+    # Mô phỏng đúng cấu trúc file .csv xuất từ Vietstock (D148): trang bìa, dòng trống, tiêu đề
+    # ngành, dòng trống, dòng cột thật, dữ liệu, dòng trống, chú thích cuối trang.
+    lines = [
+        ",,,,",
+        ",,,,",
+        f",,,,DỮ LIỆU DOANH NGHIỆP",
+        ",,,,",
+        "",
+        f"Cổ phiếu theo Ngành {sector}",
+        "",
+        "STT,Mã CK,Tên công ty,Sàn CK,",
+    ]
+    for i, (symbol, company, exchange) in enumerate(rows, start=1):
+        lines.append(f"{i},{symbol},{company},{exchange},")
+    lines += ["", "VIETSTOCK,,,,", "Nguồn dữ liệu tham khảo,,,,"]
+    path.write_text("\n".join(lines), encoding="utf-8-sig")
+
+
+def test_build_sector_mapping_from_vietstock_reads_csv_with_company(tmp_path):
+    _write_sector_csv(
+        tmp_path / "Cổ phiếu theo Ngành Bất động sản.csv",
+        "Bất động sản",
+        [("CCC", "CTCP C Real Estate", "HOSE"), ("FUESSV50", "Quỹ ETF SSIAM VN30", "HOSE")],
+    )
+    mapping = build_sector_mapping_from_vietstock(tmp_path)
+    assert set(mapping["symbol"]) == {"CCC"}  # quỹ ETF đã bị loại
+    row = mapping.set_index("symbol").loc["CCC"]
+    assert row["company"] == "CTCP C Real Estate"
+    assert row["exchange"] == "HOSE"
+    assert row["sector"] == "Bất động sản"
+
+
+def test_build_sector_mapping_from_vietstock_prefers_csv_over_empty_xlsx(tmp_path):
+    # File .xlsx rỗng (chỉ còn trang bìa, không có dòng "Mã CK") không được báo lỗi, bị bỏ qua êm;
+    # dữ liệu thật đến từ file .csv cùng ngành (đúng tình huống thật D148).
+    pd.DataFrame(
+        [[None, None, None, None], [None, None, None, "DỮ LIỆU DOANH NGHIỆP"]]
+    ).to_excel(tmp_path / "Cổ phiếu theo Ngành Năng lượng.xlsx", sheet_name="Sheet1", header=False, index=False)
+    _write_sector_csv(
+        tmp_path / "Cổ phiếu theo Ngành Năng lượng.csv",
+        "Năng lượng",
+        [("DDD", "CTCP D Energy", "HNX")],
+    )
+    mapping = build_sector_mapping_from_vietstock(tmp_path)
+    assert set(mapping["symbol"]) == {"DDD"}
+    assert mapping.set_index("symbol").loc["DDD", "company"] == "CTCP D Energy"
 
 
 def _calendar(n):

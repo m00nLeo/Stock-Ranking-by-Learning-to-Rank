@@ -17,12 +17,12 @@ tập $K$ hợp lệ (`trend_integration.K` + `trend_integration.K_sensitivity`)
 mục 8.4; giá trị số của chúng nằm ở `costs.c_rt_base` và `costs.c_rt_sensitivity` (đường ống
 nghiên cứu dùng khi ghi artefact — ba hàm đọc chỉ lọc theo nhãn chuỗi, không cần số chi phí).
 
-Artefact được nạp qua `nap_artefact` (bởi `vnrank.system.artifact_loader` — S3/S4, D107; S8, D113
-— hoặc `tao_du_lieu_mau`/`nap_du_lieu_mau` ở dưới cho dữ liệu mẫu giả) thành một dict chỉ đọc với
-các khóa sau (ngày đều là chuỗi `"YYYY-MM-DD"`). `artifact_loader` dựng THẬT `rank_scores`/`trend_scores`
-(mọi $h$), `topk_a1` (chỉ $h=5$) và `test_results` (A1/B0/B2 × $K$ × chi phí, CHỈ $h=5$ — `ket_qua`
-báo lỗi rõ ràng cho $h=10, 21$, cùng tinh thần `xep_hang`/`xu_huong`, xem `artifact_loader.py` đầu
-file):
+Artefact được nạp qua `nap_artefact` (bởi `vnrank.system.artifact_loader` — S3/S4, D107; S8, D113;
+mở rộng cả ba $h$, D144 — hoặc `tao_du_lieu_mau`/`nap_du_lieu_mau` ở dưới cho dữ liệu mẫu giả) thành
+một dict chỉ đọc với các khóa sau (ngày đều là chuỗi `"YYYY-MM-DD"`). `artifact_loader` dựng THẬT
+`rank_scores`/`trend_scores`/`topk_a1`/`test_results` cho CẢ BA $h \\in \\{5, 10, 21\\}$ (D144) — xem
+`artifact_loader.py` đầu file cho ranh giới quan trọng: mở rộng này CHỈ ở tầng hệ thống minh họa,
+KHÔNG phải tái mở kết luận H4 chính thức (vẫn khoá ở $h=5$):
 
 - `phien_ban` (str), `ma_bam` (str, mã băm đầy đủ), `tu_ngay` (str), `den_ngay` (str);
 - `symbols` (DataFrame: `ma`, `san`);
@@ -203,7 +203,7 @@ def xep_hang(ngay, h, K):
 
     dates = _luoi_ngay(artefact, h)
     if not dates:
-        return _loi(f"chưa có dữ liệu A1 cho h={h} (A1 chỉ được xây dựng và đánh giá ở h=5, bước 4.13)")
+        return _loi(f"chưa có dữ liệu A1 cho h={h} (artefact hiện hành chưa dựng dữ liệu cho khung này)")
     if ngay < dates[0]:
         return _loi(f"ngay trước ngày quyết định đầu tiên của chuỗi h này ({dates[0]})")
 
@@ -256,7 +256,7 @@ def xu_huong(ma, ngay, h):
 
     dates = _luoi_ngay(artefact, h)
     if not dates:
-        return _loi(f"chưa có dữ liệu A1 cho h={h} (A1 chỉ được xây dựng và đánh giá ở h=5, bước 4.13)")
+        return _loi(f"chưa có dữ liệu A1 cho h={h} (artefact hiện hành chưa dựng dữ liệu cho khung này)")
     if ngay < dates[0]:
         return _loi(f"ngay trước ngày quyết định đầu tiên của chuỗi h này ({dates[0]})")
 
@@ -314,7 +314,7 @@ def ket_qua(h, K, muc_chi_phi):
     if results.empty:
         return _loi("chưa có bảng kết quả thật cho ket_qua (S8 chưa làm); dùng nap_du_lieu_mau để xem demo giao diện")
     if h not in set(results["h"].unique()):
-        return _loi(f"chưa có dữ liệu A1 cho h={h} (A1 chỉ được xây dựng và đánh giá ở h=5, bước 4.13)")
+        return _loi(f"chưa có dữ liệu A1 cho h={h} (artefact hiện hành chưa dựng dữ liệu cho khung này)")
 
     sub = results[
         (results["h"] == h) & (results["K"] == K) & (results["muc_chi_phi"] == muc_chi_phi)

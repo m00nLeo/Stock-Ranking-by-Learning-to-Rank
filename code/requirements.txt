@@ -14,7 +14,13 @@ requests==2.32.3
 # --- Xử lý dữ liệu ---
 pandas==2.2.3
 numpy==1.26.4
-pyarrow==17.0.0
+# pyarrow: BỎ (không phải thêm vào bằng nhầm lẫn, mà đã kiểm tra và loại bỏ có chủ đích). Dự án
+# chỉ đọc/ghi CSV, không dùng Parquet; pyarrow chỉ xuất hiện như một "extra" tùy chọn của
+# pandas/lightgbm/fsspec/scikit-learn (pip show xác nhận không gói nào BẮT BUỘC pyarrow), và
+# không có lệnh import pyarrow/read_parquet/to_parquet nào trong code/vnrank hay code/scripts.
+# Bản ghim 17.0.0 không có wheel sẵn cho Python 3.13 (Colab thật, xem D119), pip phải build từ
+# mã nguồn và lỗi "Failed to build pyarrow" ngay ở bước cài đặt trên Colab. Bỏ hẳn dòng này thay
+# vì nâng phiên bản, vì package này chưa từng cần dùng.
 openpyxl==3.1.5  # đọc file Excel danh sách mã niêm yết (3.4)
 
 # --- Mô hình ---
@@ -38,10 +44,11 @@ gradio==5.6.0
 # một bản 0.x cùng thời điểm phát hành gradio 5.6.0 (còn `HfFolder`) để cài tái lập được, không
 # phụ thuộc vào bản mới nhất lúc cài.
 huggingface_hub==0.26.2
-# google-genai: SDK gọi Gemini API cho chatbot (S12, D110, người dùng chọn Google Gemini). Kéo
-# theo websockets 17.x (gradio-client yêu cầu <13.0) — xung đột ĐÃ KIỂM TRA KHÔNG LÀM HỎNG gradio
-# (import + toàn bộ test_demo_gradio.py vẫn PASS, chỉ có một DeprecationWarning), ghi nhận ở D111.
-google-genai==3.3.0
+# groq: SDK gọi Groq Cloud cho chatbot (S12, D110 chọn Gemini ban đầu; [SỬA D135] đổi sang Groq vì
+# Gemini free-tier hay báo lỗi 503 quá tải khi chạy demo cục bộ). API tương thích chuẩn OpenAI
+# (tools/tool_calls dạng JSON schema), model mặc định llama-3.3-70b-versatile (có hỗ trợ gọi hàm),
+# key miễn phí tại console.groq.com. Thay thế hẳn google-genai (đã gỡ, không còn dùng ở đâu).
+groq==1.7.0
 
 # --- Báo cáo (bước 5.1, D115) ---
 # matplotlib: mặc định pip chọn bản MỚI NHẤT (3.11.2 lúc cài) kéo theo numpy>=1.25 ĐÒI HỎI numpy 2.x

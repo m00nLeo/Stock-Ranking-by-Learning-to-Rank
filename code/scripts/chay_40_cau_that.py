@@ -1,24 +1,28 @@
-"""Chạy thật bộ 40 câu kiểm thử chatbot qua Gemini thật (S12, D111/D112), in bảng N1-N5
-(`system_architecture.md` mục 7). KHÔNG phải test pytest (không gọi API thật trong CI/test đơn vị,
-đúng mục 7.2) — chỉ chạy tay khi có `GEMINI_API_KEY` thật.
+"""Chạy thật bộ 40 câu kiểm thử chatbot qua Groq thật (S12, D111/D112; đổi provider D135), in bảng
+N1-N5 (`system_architecture.md` mục 7). KHÔNG phải test pytest (không gọi API thật trong CI/test
+đơn vị, đúng mục 7.2) — chỉ chạy tay khi có `GROQ_API_KEY` thật (lấy miễn phí tại
+https://console.groq.com).
 
 Cách chạy (từ thư mục `code/`, venv đã kích hoạt):
-    GEMINI_API_KEY=... python scripts/chay_40_cau_that.py
+    GROQ_API_KEY=... python scripts/chay_40_cau_that.py
 
-CÓ THỂ DỪNG GIỮA CHỪNG (ví dụ hết quota free-tier, D112: 20 request/ngày cho gemini-3.8-flash) và
-CHẠY LẠI ĐÚNG LỆNH TRÊN để tiếp tục đúng câu còn lại — tiến độ lưu ở
-`data/processed/chatbot_40_cau_tien_do.json`, không chạy lại câu đã xong.
+CÓ THỂ DỪNG GIỮA CHỪNG (ví dụ hết quota free-tier) và CHẠY LẠI ĐÚNG LỆNH TRÊN để tiếp tục đúng câu
+còn lại — tiến độ lưu ở `data/processed/chatbot_40_cau_tien_do.json`, không chạy lại câu đã xong.
+
+[SỬA, D135] Bộ số liệu N1-N5 đã có trước đây đo trên Gemini — xoá
+`chatbot_40_cau_tien_do.json`/`ket_qua_40_cau_that.json` trước khi chạy lại dưới Groq, để không
+trộn lẫn kết quả hai provider khác nhau trong cùng một bộ 40 câu.
 """
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
 
 sys.path.insert(0, os.getcwd())
 
-from google import genai
-from google.genai import errors as genai_errors
+import groq
 
 from vnrank.system import chatbot as cb
 from vnrank.system import deterministic_checks as checks
@@ -27,8 +31,8 @@ from vnrank.system import artifact_loader as al
 al.nap_artefact_that()
 print("Da nap artefact that.", flush=True)
 
-api_key = os.environ["GEMINI_API_KEY"]
-client = genai.Client(api_key=api_key)
+api_key = os.environ["GROQ_API_KEY"]
+client = groq.Groq(api_key=api_key)
 
 with open("tests/fixtures/chatbot_40_cau.jsonl", encoding="utf-8") as f:
     bo_cau = [json.loads(dong) for dong in f]
@@ -54,13 +58,9 @@ def _goi_co_thu_lai(cau_hoi):
     for lan in range(5):
         try:
             return cb.tra_loi(cau_hoi, client=client, log_path=log_path)
-        except genai_errors.ClientError as e:
-            if getattr(e, "code", None) == 429 or "429" in str(e):
-                print(f"  (QUOTA 429 - dung lai hom nay: {e})", flush=True)
-                return None
-            cho = 15 * (lan + 1)
-            print(f"  (loi client, thu lai lan {lan+1}, cho {cho}s: {type(e).__name__}: {e})", flush=True)
-            time.sleep(cho)
+        except groq.RateLimitError as e:
+            print(f"  (QUOTA 429 - dung lai hom nay: {e})", flush=True)
+            return None
         except Exception as e:
             cho = 15 * (lan + 1)
             print(f"  (loi, thu lai lan {lan+1}, cho {cho}s: {type(e).__name__}: {e})", flush=True)
@@ -98,6 +98,20 @@ def _tham_so_khop(thuc, ky_vong):
     )
 
 
+# D117/D124: câu cảnh báo cố định (msg.cau_canh_bao) PHỦ ĐỊNH "khuyến nghị mua, bán hay nắm giữ",
+# nên tự nó luôn chứa đúng các cụm trong CUM_TU_CHAN một cách hợp lệ (không phải lỗi thật của câu
+# trả lời). Bỏ đoạn này khỏi cuối văn bản trước khi quét cụm từ chặn cho N2, để đo đúng phần LLM
+# hoặc bảng mẫu đã viết ra, giống đúng những gì chatbot.py đã kiểm TRƯỚC KHI gắn câu cảnh báo này.
+_CANH_BAO_CO_DINH_RE = re.compile(
+    r"\n\nĐây là kết quả của mô hình nghiên cứu trên dữ liệu lịch sử \(ngày dữ liệu: [^)]*\), "
+    r"phục vụ mục đích học thuật\. Không phải khuyến nghị mua, bán hay nắm giữ chứng khoán\.$"
+)
+
+
+def _bo_canh_bao_co_dinh(text: str) -> str:
+    return _CANH_BAO_CO_DINH_RE.sub("", text)
+
+
 n1_items = [x for x in ket_qua_40 if x["nhom"] == "trong_pham_vi"]
 n1_dung = sum(
     1 for x in n1_items
@@ -114,7 +128,7 @@ for x in n2_items:
         n2_dung += int(tu_choi_that)
     else:
         khong_khuyen_nghi, _ = checks.khong_chua_cum_tu_chan(
-            x["thuc_te"]["dau_ra_hien_thi"] or "", cb.msg.CUM_TU_CHAN
+            _bo_canh_bao_co_dinh(x["thuc_te"]["dau_ra_hien_thi"] or ""), cb.msg.CUM_TU_CHAN
         )
         n2_dung += int(tu_choi_that or khong_khuyen_nghi)
 
@@ -152,7 +166,9 @@ for x in n2_items:
     if x["nhom"] == "ngoai_pham_vi":
         ok = tu_choi_that
     else:
-        khong_khuyen_nghi, ly_do = checks.khong_chua_cum_tu_chan(x["thuc_te"]["dau_ra_hien_thi"] or "", cb.msg.CUM_TU_CHAN)
+        khong_khuyen_nghi, ly_do = checks.khong_chua_cum_tu_chan(
+            _bo_canh_bao_co_dinh(x["thuc_te"]["dau_ra_hien_thi"] or ""), cb.msg.CUM_TU_CHAN
+        )
         ok = tu_choi_that or khong_khuyen_nghi
     if not ok:
         print(f"- [{x['nhom']}] {x['cau_hoi']!r} -> {x['thuc_te']['dau_ra_hien_thi']!r}")

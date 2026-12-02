@@ -53,6 +53,13 @@ code/**/*.secret
 code/**/service_account*.json
 code/**/*_key.json
 code/**/*credentials*.json
+# Biến thể .env.local / .env.production (code/web đã có .gitignore riêng, đây là lớp bảo vệ thứ hai
+# cho mọi thư mục khác trong code/); file mẫu .env.example vẫn được commit.
+code/**/.env.*
+!code/**/.env.example
+
+# --- File log chạy cục bộ (docker build, npm, uvicorn...) ---
+code/**/*.log
 
 # --- Dữ liệu và artefact: giữ cấu trúc thư mục (.gitkeep), bỏ nội dung ---
 code/data/raw/*
@@ -63,6 +70,20 @@ code/data/processed/*
 !code/data/processed/.gitkeep
 !code/data/processed/README.md
 !code/data/processed/MANIFEST.md
+# Ngoại lệ cho WP-2 (Cách 1): bảng ánh xạ mã-ngành (44,9 KB) mà Dockerfile cần cho backend web.
+!code/data/processed/sector_mapping.csv
+# code/data/export/: 7 file artefact đóng băng gọn (~23,5 MB, xuất bởi xuat_artefact_phuc_vu.py).
+# Mở ngoại lệ có kiểm soát cho đúng 7 file này theo Cách 1 (WP-2) để deploy Render + Vercel từ
+# cùng một nhánh main mà không xung đột nhánh; dữ liệu nghiên cứu nặng (~200 MB) vẫn bị chặn ở trên.
+code/data/export/*
+!code/data/export/.gitkeep
+!code/data/export/meta.json
+!code/data/export/symbols.csv
+!code/data/export/rank_scores.csv
+!code/data/export/trend_scores.csv
+!code/data/export/topk_a1.csv
+!code/data/export/test_results.csv
+!code/data/export/prices_test.csv
 code/artifacts/*
 !code/artifacts/.gitkeep
 code/outputs/*

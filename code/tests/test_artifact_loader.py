@@ -137,7 +137,7 @@ def test_write_manifest_is_deterministic_and_changes_with_frozen_content(tmp_pat
 # --- build_real_artifact: đúng schema, A1 chỉ ở A1_HORIZON=5 -------------------------------------
 
 
-def test_build_real_artifact_schema_and_a1_only_at_h5(tmp_path, monkeypatch):
+def test_build_real_artifact_schema_and_a1_tat_ca_h(tmp_path, monkeypatch):
     config_path = _write_dataset(tmp_path, horizons=[5, 10])
     write_manifest(config_path, tmp_path)
     _gia_lap_momentum_scores(monkeypatch, pd.bdate_range("2024-01-01", periods=40))
@@ -155,9 +155,12 @@ def test_build_real_artifact_schema_and_a1_only_at_h5(tmp_path, monkeypatch):
     np.testing.assert_allclose(probs_sum.to_numpy(), 1.0, atol=1e-6)
 
     topk = artefact["topk_a1"]
-    assert set(topk["h"].unique()) == {5}  # CHỈ h=5, đúng A1_HORIZON (quyết định người dùng)
+    # D144: topk_a1/test_results nay dung cho CA HAI h cua fixture (5 va 10), khong con chi h=5.
+    assert set(topk["h"].unique()) == {5, 10}
     assert list(topk.columns) == ["t", "h", "hang", "ma", "san", "diem_xep_hang", "diem_xu_huong"]
-    assert (topk.groupby("t")["hang"].apply(lambda s: sorted(s) == list(range(1, len(s) + 1)))).all()
+    # D144: nhieu h cung ngay "t" nen phai nhom theo CA ("t", "h"), khong chi "t" — hang chi lien
+    # tuc 1..N trong tung (ngay, h), khong phai tren toan bo ngay gop chung nhieu h.
+    assert (topk.groupby(["t", "h"])["hang"].apply(lambda s: sorted(s) == list(range(1, len(s) + 1)))).all()
     assert topk["san"].isin(["HOSE", "HNX"]).all()
 
     assert set(artefact["symbols"]["ma"]) == set(SYMBOLS)
@@ -169,7 +172,7 @@ def test_build_real_artifact_schema_and_a1_only_at_h5(tmp_path, monkeypatch):
         "h", "K", "muc_chi_phi", "cau_hinh", "rank_ic", "precision_at_k",
         "loi_suat_nam_hoa_rong", "sharpe_rong", "mdd", "turnover",
     ]
-    assert set(results["h"].unique()) == {5}  # CHỈ h=5, đúng A1_HORIZON (S8, D109/D113)
+    assert set(results["h"].unique()) == {5, 10}  # D144: ca hai h cua fixture, khong con chi h=5
     assert set(results["cau_hinh"].unique()) == {"A1", "B0", "B2"}
     assert set(results["K"].unique()) == {1, 2}  # trend_integration.K=1, K_sensitivity=[2] (test config)
     assert set(results["muc_chi_phi"].unique()) == {"thấp", "cơ sở", "cao"}

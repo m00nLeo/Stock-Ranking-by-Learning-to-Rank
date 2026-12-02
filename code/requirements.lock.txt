@@ -16,6 +16,17 @@
 # matplotlib` mặc định chọn bản mới nhất (3.11.2) kéo theo numpy 2.5.5, xung đột trực tiếp với
 # numpy==1.26.4 đã pin (scipy==1.14.1 yêu cầu numpy<2.3) — cùng kiểu sự cố D104. Đã ghim lại
 # matplotlib==3.9.2 (tương thích numpy 1.26.4) trước khi đóng băng file này; numpy KHÔNG đổi.
+# [SỬA, D134, 23/11/2026] Bỏ pyarrow==17.0.0 (chưa từng được dùng ở đâu trong code — chỉ là một
+# "extra" tùy chọn của pandas/lightgbm/fsspec/scikit-learn; bản ghim không có wheel cho Python
+# 3.13, làm lỗi `pip install -r requirements.txt` trên Colab thật). 346 test vẫn PASS sau khi bỏ.
+# [SỬA, D135, 23/11/2026] Đổi chatbot từ Google Gemini (google-genai) sang Groq Cloud (`groq`):
+# Gemini free-tier hay báo lỗi 503 quá tải khi chạy demo cục bộ. Gỡ google-genai==3.3.0 (và các
+# phụ thuộc riêng của nó — cffi/cryptography/distro/google-auth/pyasn1/pyasn1_modules/pycparser/
+# tenacity ở trên hoá ra vẫn được giữ lại vì gradio/khác cũng cần một phần; đã kiểm tra lại qua
+# freeze sau khi gỡ, không còn gói nào mồ côi), thêm groq==1.7.0 (phụ thuộc: anyio, distro, httpx,
+# pydantic, sniffio, typing-extensions — không phát sinh xung đột mới). Bộ số liệu N1-N5 cũ đo
+# trên Gemini, cần chạy lại `chay_40_cau_that.py` dưới Groq để có số liệu đại diện đúng hệ thống
+# hiện hành.
 aiofiles==23.2.1
 annotated-doc==0.0.6
 annotated-types==0.8.0
@@ -37,9 +48,9 @@ filelock==4.2.10
 fonttools==4.68.0
 fsspec==2026.9.0
 google-auth==2.62.2
-google-genai==3.3.0
 gradio==5.6.0
 gradio_client==1.4.3
+groq==1.7.0
 h11==0.16.0
 hf-xet==1.8.0
 httpcore==1.0.9
@@ -67,7 +78,6 @@ pandas==2.2.3
 patsy==1.0.3
 pillow==11.3.0
 pluggy==1.7.0
-pyarrow==17.0.0
 pyasn1==0.6.5
 pyasn1_modules==0.4.2
 pycparser==3.12

@@ -1,0 +1,15 @@
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+.pytest_cache/
+.git/
+data/raw/
+data/interim/
+data/processed/*
+!data/processed/sector_mapping.csv
+notebooks/
+tests/
+web/
+scratchpad/

@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+/* Rankfolio design tokens — dark-first professional fintech dashboard palette.
+   Raw values in :root / :root[data-theme="dark"] / @media(prefers-color-scheme:dark), re-exposed
+   via @theme inline so Tailwind generates bg-X/text-X/border-X utilities automatically. Keep all
+   three blocks in sync when adding or editing a token. */
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --card-elevated: #eef0f4;
+  --sidebar-bg: #ffffff;
+  --fg: #14161a;
+  --muted: #6b7280;
+  --border: #e6e8ec;
+  --accent: #6d5dfc;
+  /* Chỉ dùng khi --accent là MÀU CHỮ trên nền --accent-soft (vd nhãn điều hướng đang chọn) — bản
+     thân --accent (3.8:1 trên --accent-soft) không đạt AA 4.5:1 cho chữ thường, dù vẫn đạt mức 3:1
+     cho icon/đồ hoạ. Lấy từ Tailwind violet-700 (#6d28d9, cùng họ màu, đã kiểm chứng ≥4.5:1 trên
+     --accent-soft) thay vì tự chọn một mã màu bất kỳ. */
+  --accent-text: #6d28d9;
+  --accent-fg: #ffffff;
+  --accent-soft: #ece9ff;
+  /* green-700 (#15803d), KHÔNG phải --up gốc (#16a34a, chỉ 3.3:1 trên nền trắng) — --up gốc vẫn đạt
+     3:1 cho badge/icon nhưng không đạt 4.5:1 khi dùng làm MÀU CHỮ (cột "Xu hướng", % lợi nhuận...).
+     --down giữ nguyên (#dc2626 đã đạt ~4.8:1 trên nền trắng, chỉ cận biên trên --card-elevated —
+     mức "advisory", không phải lỗi thật). */
+  --up: #15803d;
+  --up-bg: #e8f7ee;
+  --down: #dc2626;
+  --down-bg: #fcebea;
+  --amber: #c2850c;
+  --amber-bg: #fbf0dd;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b0c0f;
+  --card: #15171c;
+  --card-elevated: #1c1e24;
+  --sidebar-bg: #121317;
+  --fg: #f3f4f6;
+  --muted: #9499a6;
+  --border: #262933;
+  --accent: #8c7cff;
+  /* --accent chính (#8c7cff trên #241e45) đã đạt ~4.8:1 ở theme tối — không cần sắc riêng, trỏ
+     thẳng về --accent cho nhất quán giữa hai theme ở cùng một tên token. */
+  --accent-text: var(--accent);
+  --accent-fg: #0b0c0f;
+  --accent-soft: #241e45;
+  --up: #34d399;
+  --up-bg: #113327;
+  --down: #f87171;
+  --down-bg: #3a1c1c;
+  --amber: #f5b945;
+  --amber-bg: #3a2c12;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0c0f;
+    --card: #15171c;
+    --card-elevated: #1c1e24;
+    --sidebar-bg: #121317;
+    --fg: #f3f4f6;
+    --muted: #9499a6;
+    --border: #262933;
+    --accent: #8c7cff;
+    --accent-text: var(--accent);
+    --accent-fg: #0b0c0f;
+    --accent-soft: #241e45;
+    --up: #34d399;
+    --up-bg: #113327;
+    --down: #f87171;
+    --down-bg: #3a1c1c;
+    --amber: #f5b945;
+    --amber-bg: #3a2c12;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-card-elevated: var(--card-elevated);
+  --color-sidebar-bg: var(--sidebar-bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-up: var(--up);
+  --color-up-bg: var(--up-bg);
+  --color-down: var(--down);
+  --color-down-bg: var(--down-bg);
+  --color-amber: var(--amber);
+  --color-amber-bg: var(--amber-bg);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+/* Trình duyệt tự vẽ màu chữ của placeholder (thường một sắc xám mờ riêng, không nằm trong hệ
+   token nào) — ép về đúng --muted (đã kiểm chứng ≥4.5:1 trên nền --card ở cả hai theme) thay vì để
+   mặc định trôi nổi. Firefox mặc định còn giảm thêm opacity 0.54 lên MÀU ĐÃ ĐẶT, khiến placeholder
+   nhạt hơn ý định — ép lại opacity:1 để màu --muted áp dụng đúng như khai báo. Đặt trong
+   `@layer utilities` (khai báo SAU `base` trong thứ tự layer của `@import "tailwindcss"`) vì
+   preflight của Tailwind v4 tự đặt `::placeholder` màu `color-mix(currentcolor 50%, transparent)`
+   bên trong layer `base` — cùng layer thì luật đặt sau trong `base` vẫn thắng dù ta viết ở cuối
+   file, layer sau luôn thắng layer trước bất kể thứ tự. */
+@layer utilities {
+  ::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Recharts gắn tabIndex vào <svg> gốc để hỗ trợ bàn phím. Bấm CHUỘT vào biểu đồ trước đây cũng kích
+   hoạt viền focus mặc định của trình duyệt, trông như lỗi — nhưng bỏ hẳn viền ở MỌI trường hợp
+   (như bản cũ) khiến người dùng bàn phím tab tới biểu đồ mà không thấy dấu hiệu nào (vi phạm WCAG
+   2.4.7). Sửa: chỉ bỏ viền mặc định lúc bấm chuột (`:focus`, không phải `:focus-visible`), vẫn vẽ
+   một viền riêng theo đúng tông màu `--accent` của hệ thống lúc focus bàn phím thật
+   (`:focus-visible`) — đúng khuyến nghị "theme focus rings from the palette" của craft floor. */
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+.recharts-wrapper:focus-visible,
+.recharts-surface:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent);
+  border-radius: 8px;
+}
+
+/* Màn hình đang tải (components/shell/LoadingState.tsx) — vòng tròn xoay + độ dài nét vẽ co giãn
+   (kiểu spinner "indeterminate" hiện đại), và ba thanh cột của logo tự co giãn theo chiều cao từ
+   đáy chung (ba thanh trong LogoMark đều có cùng mép dưới ở y=22/28, nên scaleY từ "bottom" làm
+   chúng trông như một biểu đồ cột đang tải dữ liệu). Dùng @keyframes thay vì lớp animate-[] của
+   Tailwind vì easing/stroke-dasharray có dấu phẩy, dễ vỡ cú pháp ngoặc vuông của Tailwind. */
+@keyframes rfl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes rfl-sweep {
+  0% {
+    stroke-dasharray: 40 260;
+    stroke-dashoffset: 0;
+  }
+  55% {
+    stroke-dasharray: 176 124;
+    stroke-dashoffset: -48;
+  }
+  100% {
+    stroke-dasharray: 40 260;
+    stroke-dashoffset: -300;
+  }
+}
+@keyframes rfl-bar-grow {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.5);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rfl-loading * {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,708 @@
+symbol,company,exchange,sector
+AAA,CTCP Nhựa An Phát Xanh,HOSE,Nguyên vật liệu
+AAM,CTCP Thủy sản MeKong,HOSE,thiết yếu
+AAN,CTCP Lương thực A An,HOSE,thiết yếu
+AAT,CTCP Tập Đoàn Tiên Sơn Thanh Hóa,HOSE,Tiêu dùng không thiết yếu
+ABR,CTCP Đầu tư Nhãn hiệu Việt,HOSE,Dịch vụ truyền thông
+ABS,CTCP Dịch vụ Nông nghiệp Bình Thuận,HOSE,Nguyên vật liệu
+ABT,CTCP Xuất nhập khẩu Thủy sản Bến Tre,HOSE,thiết yếu
+ACB,Ngân hàng TMCP Á Châu,HOSE,Tài chính
+ACC,CTCP Đầu tư và Xây dựng Bình Dương ACC,HOSE,Nguyên vật liệu
+ACG,CTCP Gỗ An Cường,HOSE,Nguyên vật liệu
+ACL,CTCP Xuất nhập khẩu Thủy sản Cửu Long An Giang,HOSE,thiết yếu
+ADC,CTCP Mỹ thuật và Truyền thông,HNX,Dịch vụ truyền thông
+ADG,CTCP Clever Group,HOSE,Dịch vụ truyền thông
+ADP,CTCP Sơn Á Đông,HOSE,Nguyên vật liệu
+ADS,CTCP Damsan,HOSE,Tiêu dùng không thiết yếu
+AFX,CTCP Xuất nhập khẩu Nông sản Thực phẩm An Giang,HOSE,thiết yếu
+AGG,CTCP Đầu tư và Phát triển Bất động sản An Gia,HOSE,Bất động sản
+AGR,CTCP Chứng khoán Agribank,HOSE,Tài chính
+ALT,CTCP Văn hóa Tân Bình,HNX,Nguyên vật liệu
+AMC,CTCP Khoáng sản Á Châu,HNX,Nguyên vật liệu
+AME,CTCP Alphanam E&C,HNX,Công nghiệp
+AMV,CTCP Sản xuất Kinh doanh Dược và Trang thiết bị Y tế Việt Mỹ,HNX,Chăm sóc sức khỏe
+ANT,CTCP Rau quả Thực phẩm An Giang,HOSE,thiết yếu
+ANV,CTCP Nam Việt,HOSE,thiết yếu
+APG,CTCP Chứng khoán APG,HOSE,Tài chính
+APH,CTCP Tập đoàn An Phát Holdings,HOSE,Nguyên vật liệu
+API,CTCP Đầu tư Châu Á - Thái Bình Dương,HNX,Bất động sản
+APS,CTCP Chứng khoán Châu Á Thái Bình Dương,HNX,Tài chính
+ARM,CTCP Xuất nhập khẩu Hàng không,HNX,Công nghiệp
+ASG,CTCP Tập đoàn ASG,HOSE,Công nghiệp
+ASM,CTCP Tập đoàn Sao Mai,HOSE,thiết yếu
+ASP,CTCP Tập đoàn Dầu khí An Pha,HOSE,Tiện ích
+AST,CTCP Dịch vụ Hàng không Taseco,HOSE,Công nghiệp
+ATS,CTCP Tập đoàn Đầu tư ATS,HNX,Tiêu dùng không thiết yếu
+BAB,Ngân hàng TMCP Bắc Á,HNX,Tài chính
+BAF,CTCP Nông nghiệp BAF Việt Nam,HOSE,thiết yếu
+BAX,CTCP Thống Nhất,HNX,Bất động sản
+BBS,CTCP VICEM Bao bì Bút Sơn,HNX,Nguyên vật liệu
+BCC,CTCP Xi măng Bỉm Sơn,HNX,Nguyên vật liệu
+BCE,CTCP Xây dựng và Giao thông Bình Dương,HOSE,Công nghiệp
+BCF,CTCP Thực phẩm Bích Chi,HNX,thiết yếu
+BCM,Tập đoàn Đầu tư và Phát triển Công nghiệp Becamex - CTCP,HOSE,Bất động sản
+BED,CTCP Sách và Thiết bị Trường học Đà Nẵng,HNX,Dịch vụ truyền thông
+BFC,CTCP Phân bón Bình Điền,HOSE,Nguyên vật liệu
+BHN,Tổng Công ty cổ phần Bia - Rượu - Nước giải khát Hà Nội,HOSE,thiết yếu
+BIC,Tổng Công ty cổ phần Bảo hiểm Ngân hàng Đầu tư và Phát triển Việt Nam,HOSE,Tài chính
+BID,Ngân hàng TMCP Đầu tư và Phát triển Việt Nam,HOSE,Tài chính
+BKC,CTCP Khoáng sản Bắc Kạn,HNX,Nguyên vật liệu
+BKG,CTCP Đầu tư BKG Việt Nam,HOSE,Nguyên vật liệu
+BMC,CTCP Khoáng sản Bình Định,HOSE,Nguyên vật liệu
+BMI,Tổng Công ty cổ phần Bảo Minh,HOSE,Tài chính
+BMP,CTCP Nhựa Bình Minh,HOSE,Nguyên vật liệu
+BNA,CTCP Tập đoàn Đầu tư Bảo Ngọc,HNX,thiết yếu
+BPC,CTCP VICEM Bao bì Bỉm Sơn,HNX,Nguyên vật liệu
+BRC,CTCP Cao su Bến Thành,HOSE,Tiêu dùng không thiết yếu
+BSI,CTCP Chứng khoán BIDV,HOSE,Tài chính
+BSR,CTCP - Tổng Công ty Lọc hóa dầu Việt Nam,HOSE,Năng lượng
+BTP,CTCP Nhiệt điện Bà Rịa,HOSE,Tiện ích
+BTS,CTCP Xi măng VICEM Bút Sơn,HNX,Nguyên vật liệu
+BTT,CTCP Thương mại Dịch vụ Bến Thành,HOSE,Tiêu dùng không thiết yếu
+BTW,CTCP Cấp nước Bến Thành,HNX,Tiện ích
+BVB,Ngân hàng TMCP Bản Việt,HOSE,Tài chính
+BVH,Tập đoàn Bảo Việt,HOSE,Tài chính
+BVS,CTCP Chứng khoán Bảo Việt,HNX,Tài chính
+BWE,CTCP - Tổng công ty nước - môi trường Bình Dương,HOSE,Tiện ích
+BXH,CTCP VICEM Bao bì Hải Phòng,HNX,Nguyên vật liệu
+C32,CTCP Đầu tư và Xây dựng 3-2,HOSE,Nguyên vật liệu
+C47,CTCP Xây dựng 47,HOSE,Công nghiệp
+C69,CTCP Xây dựng 1369,HNX,Công nghiệp
+CAG,CTCP Cảng An Giang,HNX,Công nghiệp
+CAN,CTCP Đồ hộp Hạ Long,HNX,thiết yếu
+CAP,CTCP Lâm Nông sản Thực phẩm Yên Bái,HNX,Nguyên vật liệu
+CAR,CTCP Tập đoàn Giáo dục Trí Việt,HNX,Tiêu dùng không thiết yếu
+CCC,CTCP Xây dựng CDC,HOSE,Công nghiệp
+CCI,CTCP Đầu tư Phát triển Công nghiệp Thương mại Củ Chi,HOSE,Năng lượng
+CCL,CTCP Đầu tư và Phát triển Đô thị Dầu khí Cửu Long,HOSE,Bất động sản
+CCR,CTCP Cảng Cam Ranh,HNX,Công nghiệp
+CDC,CTCP Chương Dương,HOSE,Công nghiệp
+CDN,CTCP Cảng Đà Nẵng,HNX,Công nghiệp
+CEO,CTCP Tập đoàn C.E.O,HNX,Bất động sản
+CET,CTCP HTC Holding,HNX,Tiêu dùng không thiết yếu
+CHP,CTCP Thủy điện Miền Trung,HOSE,Tiện ích
+CIA,CTCP Dịch vụ Sân bay Quốc tế Cam Ranh,HNX,Công nghiệp
+CIG,CTCP COMA 18,HOSE,Công nghiệp
+CII,CTCP Đầu tư Hạ tầng Kỹ thuật Thành phố Hồ Chí Minh,HOSE,Công nghiệp
+CJC,CTCP Cơ điện Miền Trung,HNX,Công nghiệp
+CKG,CTCP Tập đoàn CIC,HOSE,Bất động sản
+CKV,CTCP COKYVINA,HNX,Dịch vụ truyền thông
+CLC,CTCP Cát Lợi,HOSE,thiết yếu
+CLH,CTCP Xi măng La Hiên VVMI,HNX,Nguyên vật liệu
+CLL,CTCP Cảng Cát Lái,HOSE,Công nghiệp
+CLM,CTCP Xuất nhập khẩu Than - Vinacomin,HNX,Năng lượng
+CLW,CTCP Cấp nước Chợ Lớn,HOSE,Tiện ích
+CMC,CTCP Đầu tư CMC,HNX,Công nghiệp
+CMG,CTCP Tập đoàn Công nghệ CMC,HOSE,Công nghệ thông tin
+CMS,CTCP Tập Đoàn CMH Việt Nam,HNX,Công nghiệp
+CMV,CTCP Thương nghiệp Cà Mau,HOSE,Tiêu dùng không thiết yếu
+CMX,CTCP Camimex Group,HOSE,thiết yếu
+CNG,CTCP CNG Việt Nam,HOSE,Tiện ích
+COM,CTCP Vật tư - Xăng Dầu,HOSE,Năng lượng
+CPC,CTCP Thuốc sát trùng Cần Thơ,HNX,Nguyên vật liệu
+CRC,CTCP Create Capital Việt Nam,HOSE,Công nghiệp
+CRE,CTCP Bất động sản Thế Kỷ,HOSE,Bất động sản
+CRV,CTCP Tập đoàn Bất động sản CRV,HOSE,Bất động sản
+CSC,CTCP Tập đoàn Cotana,HNX,Bất động sản
+CSM,CTCP Công nghiệp Cao su Miền Nam,HOSE,Tiêu dùng không thiết yếu
+CST,CTCP Than Cao Sơn - TKV,HNX,Năng lượng
+CSV,CTCP Hóa chất Cơ bản Miền Nam,HOSE,Nguyên vật liệu
+CTB,CTCP Chế tạo Bơm Hải Dương,HNX,Công nghiệp
+CTD,CTCP Xây dựng Coteccons,HOSE,Công nghiệp
+CTF,CTCP City Auto,HOSE,Tiêu dùng không thiết yếu
+CTG,Ngân hàng TMCP Công Thương Việt Nam,HOSE,Tài chính
+CTI,CTCP Đầu tư Phát triển Cường Thuận IDICO,HOSE,Công nghiệp
+CTP,CTCP Tập đoàn CTP Group,HNX,thiết yếu
+CTR,Tổng Công ty cổ phần Công trình Viettel,HOSE,Dịch vụ truyền thông
+CTS,CTCP Chứng khoán VietinBank,HOSE,Tài chính
+CTT,CTCP Chế tạo Máy - Vinacomin,HNX,Công nghiệp
+CVT,CTCP CMC,HOSE,Nguyên vật liệu
+CX8,CTCP Đầu tư và Xây lắp Constrexim Số 8,HNX,Công nghiệp
+D11,CTCP Địa ốc 11,HNX,Tiêu dùng không thiết yếu
+D2D,CTCP Phát triển Đô thị Công nghiệp số 2,HOSE,Bất động sản
+DAD,CTCP Đầu tư và Phát triển Giáo dục Đà Nẵng,HNX,Dịch vụ truyền thông
+DAE,CTCP Sách Giáo dục tại Thành phố Đà Nẵng,HNX,Dịch vụ truyền thông
+DAH,CTCP Tập đoàn Khách sạn Đông Á,HOSE,Tiêu dùng không thiết yếu
+DAT,CTCP Đầu tư du lịch và Phát triển Thủy sản,HOSE,thiết yếu
+DBC,CTCP Tập đoàn Dabaco Việt Nam,HOSE,thiết yếu
+DBD,CTCP Dược - Trang thiết bị Y tế Bình Định (Bidiphar),HOSE,Chăm sóc sức khỏe
+DBT,CTCP Dược phẩm Bến Tre,HOSE,Chăm sóc sức khỏe
+DC2,CTCP Đầu tư Phát triển - Xây dựng (DIC) số 2,HNX,Công nghiệp
+DC4,CTCP DICERA Holdings,HOSE,Công nghiệp
+DCL,CTCP Dược phẩm Cửu Long,HOSE,Chăm sóc sức khỏe
+DCM,CTCP - Tổng công ty Phân bón Dầu khí Cà Mau,HOSE,Nguyên vật liệu
+DGC,CTCP Tập đoàn Hóa chất Đức Giang,HOSE,Nguyên vật liệu
+DGW,CTCP Thế Giới Số,HOSE,Tiêu dùng không thiết yếu
+DHA,CTCP Hóa An,HOSE,Nguyên vật liệu
+DHC,CTCP Đông Hải Bến Tre,HOSE,Nguyên vật liệu
+DHG,CTCP Dược Hậu Giang,HOSE,Chăm sóc sức khỏe
+DHM,CTCP Đầu tư và Thương mại DHM,HOSE,Nguyên vật liệu
+DHP,CTCP Điện cơ Hải Phòng,HNX,Tiêu dùng không thiết yếu
+DHT,CTCP Dược phẩm Hà Tây,HNX,Chăm sóc sức khỏe
+DIG,Tổng Công ty cổ phần Đầu tư Phát triển Xây dựng,HOSE,Bất động sản
+DIH,CTCP Đầu tư Phát triển Xây dựng - Hội An,HNX,Công nghiệp
+DL1,CTCP Tập đoàn Alpha Seven,HNX,Tiện ích
+DLG,CTCP Tập đoàn Đức Long Gia Lai,HOSE,Công nghiệp
+DMC,CTCP Xuất nhập khẩu Y Tế DOMESCO,HOSE,Chăm sóc sức khỏe
+DMX,CTCP Đầu tư Điện máy Xanh,HOSE,Tiêu dùng không thiết yếu
+DNC,CTCP Điện Nước Lắp máy Hải Phòng,HNX,Tiện ích
+DNP,CTCP DNP Holding,HNX,Nguyên vật liệu
+DP3,CTCP Dược phẩm Trung ương 3,HNX,Chăm sóc sức khỏe
+DPG,CTCP Tập đoàn Đạt Phương,HOSE,Công nghiệp
+DPM,Tổng công ty Phân bón và Hóa chất Dầu khí - CTCP,HOSE,Nguyên vật liệu
+DPR,CTCP Cao su Đồng Phú,HOSE,Nguyên vật liệu
+DQC,CTCP Tập đoàn Điện Quang,HOSE,Công nghiệp
+DRC,CTCP Cao su Đà Nẵng,HOSE,Tiêu dùng không thiết yếu
+DRH,CTCP DRH Holdings,HOSE,Công nghiệp
+DRL,CTCP Thủy điện - Điện Lực 3,HOSE,Tiện ích
+DS3,CTCP DS3,HNX,Công nghiệp
+DSC,CTCP Chứng khoán DSC,HOSE,Tài chính
+DSE,CTCP Chứng khoán DNSE,HOSE,Tài chính
+DSH,CTCP Đông Sơn Holding,HOSE,Công nghiệp
+DSN,CTCP Công viên nước Đầm Sen,HOSE,Tiêu dùng không thiết yếu
+DST,CTCP Đầu tư Sao Thăng Long,HNX,Tiêu dùng không thiết yếu
+DTA,CTCP Đệ Tam,HOSE,Bất động sản
+DTD,CTCP Đầu tư Phát triển Thành Đạt,HNX,Bất động sản
+DTG,CTCP Dược phẩm Tipharco,HNX,Chăm sóc sức khỏe
+DTK,Tổng Công ty Điện lực TKV - CTCP,HNX,Tiện ích
+DTL,CTCP Đại Thiên Lộc,HOSE,Nguyên vật liệu
+DTT,CTCP Kỹ nghệ Đô Thành,HOSE,Nguyên vật liệu
+DVM,CTCP Dược liệu Việt Nam,HNX,Chăm sóc sức khỏe
+DVP,CTCP Đầu tư và Phát triển Cảng Đình Vũ,HOSE,Công nghiệp
+DVV,CTCP DatViet VAC Group Holdings,HOSE,Dịch vụ truyền thông
+DXG,CTCP Bluemarq Group,HOSE,Bất động sản
+DXP,CTCP Cảng Đoạn Xá,HNX,Nguyên vật liệu
+DXS,CTCP Dịch vụ Bất động sản Đất Xanh,HOSE,Bất động sản
+DXV,CTCP VICEM Vật liệu Xây dựng Đà Nẵng,HOSE,Nguyên vật liệu
+EBS,CTCP Sách Giáo dục tại Thành phố Hà Nội,HNX,Dịch vụ truyền thông
+ECI,CTCP Tập Đoàn ECI,HNX,Dịch vụ truyền thông
+ECO,CTCP Nhựa sinh thái Việt Nam,HOSE,Nguyên vật liệu
+EIB,Ngân hàng TMCP Xuất nhập khẩu Việt Nam,HOSE,Tài chính
+EID,CTCP Đầu tư và Phát triển Giáo dục Hà Nội,HNX,Dịch vụ truyền thông
+ELC,CTCP Công Nghệ - Viễn Thông Elcom,HOSE,Công nghệ thông tin
+EVE,CTCP Everpia,HOSE,Tiêu dùng không thiết yếu
+EVF,Công ty Tài chính Tổng hợp Cổ phần Điện lực,HOSE,Tài chính
+EVG,CTCP Tập đoàn EverLand,HOSE,Bất động sản
+EVS,CTCP Chứng khoán EVS,HNX,Tài chính
+FCM,CTCP Bê tông Phan Vũ Hà Nam,HOSE,Nguyên vật liệu
+FCN,CTCP Tập đoàn FECON,HOSE,Công nghiệp
+FDC,CTCP Ngoại thương và Phát triển Đầu tư Thành phố Hồ Chí Minh,HOSE,Bất động sản
+FID,CTCP Đầu tư và Phát triển Doanh nghiệp Việt Nam,HNX,Tiêu dùng không thiết yếu
+FIR,CTCP Địa ốc First Real,HOSE,Bất động sản
+FIT,CTCP Tập đoàn F.I.T,HOSE,Chăm sóc sức khỏe
+FMC,CTCP Thực phẩm Sao Ta,HOSE,thiết yếu
+FPT,CTCP FPT,HOSE,Công nghệ thông tin
+FRT,CTCP Bán lẻ Kỹ thuật số FPT,HOSE,Tiêu dùng không thiết yếu
+FTS,CTCP Chứng khoán FPT,HOSE,Tài chính
+GAS,Tổng Công ty Khí Việt Nam - CTCP,HOSE,Tiện ích
+GDT,CTCP Chế biến Gỗ Đức Thành,HOSE,Tiêu dùng không thiết yếu
+GDW,CTCP Cấp nước Gia Định,HNX,Tiện ích
+GEE,CTCP Công nghiệp Gelex,HOSE,Công nghiệp
+GEG,CTCP Điện Gia Lai,HOSE,Tiện ích
+GEL,CTCP Hạ tầng GELEX,HOSE,Nguyên vật liệu
+GEX,CTCP Tập đoàn GELEX,HOSE,Công nghiệp
+GHC,CTCP Thủy điện Gia Lai,HOSE,Tiện ích
+GIC,CTCP VSC Green Logistics,HNX,Công nghiệp
+GIL,CTCP Sản xuất Kinh doanh và Xuất nhập khẩu Bình Thạnh,HOSE,Tiêu dùng không thiết yếu
+GKM,CTCP GKM Holdings,HNX,Nguyên vật liệu
+GLT,CTCP Kỹ thuật Điện Toàn cầu,HNX,Dịch vụ truyền thông
+GMA,CTCP G-Automobile,HNX,Tiêu dùng không thiết yếu
+GMD,CTCP Tập đoàn Gemadept,HOSE,Công nghiệp
+GMH,CTCP Minh Hưng Quảng Trị,HOSE,Nguyên vật liệu
+GMX,CTCP Gạch ngói Gốm Xây dựng Mỹ Xuân,HNX,Nguyên vật liệu
+GSP,CTCP Vận tải Sản Phẩm Khí Quốc tế,HOSE,Năng lượng
+GTA,CTCP Chế biến gỗ Thuận An,HOSE,Nguyên vật liệu
+GVR,Tập đoàn Công nghiệp Cao su Việt Nam - CTCP,HOSE,Nguyên vật liệu
+HAD,CTCP Bia Hà Nội - Hải Dương,HNX,thiết yếu
+HAG,CTCP Hoàng Anh Gia Lai,HOSE,thiết yếu
+HAH,CTCP Vận tải và Xếp dỡ Hải An,HOSE,Công nghiệp
+HAP,CTCP Tập đoàn Hapaco,HOSE,Nguyên vật liệu
+HAR,CTCP Đầu tư Thương mại Bất động sản An Dương Thảo Điền,HOSE,Bất động sản
+HAS,CTCP Hacisco,HOSE,Công nghiệp
+HAT,CTCP Thương mại Bia Hà Nội,HNX,thiết yếu
+HAX,CTCP Dịch vụ Ô tô Hàng Xanh,HOSE,Tiêu dùng không thiết yếu
+HBS,CTCP Chứng khoán Hòa Bình,HNX,Tài chính
+HCC,CTCP Bê tông Hòa Cầm - Intimex,HNX,Nguyên vật liệu
+HCD,CTCP Đầu tư Sản xuất và Thương mại HCD,HOSE,Công nghiệp
+HCM,CTCP Chứng khoán Thành phố Hồ Chí Minh,HOSE,Tài chính
+HCT,CTCP Thương mại Dịch vụ Vận tải Xi măng Hải Phòng,HNX,Công nghiệp
+HDA,CTCP Hãng sơn Đông Á,HNX,Nguyên vật liệu
+HDB,Ngân hàng TMCP Phát triển Thành phố Hồ Chí Minh,HOSE,Tài chính
+HDC,CTCP Phát triển Nhà Bà Rịa - Vũng Tàu,HOSE,Bất động sản
+HDG,CTCP Tập đoàn Hà Đô,HOSE,Tiện ích
+HEV,CTCP Sách Đại học - Dạy nghề,HNX,Dịch vụ truyền thông
+HGM,CTCP Cơ khí và Khoáng sản Hà Giang,HNX,Nguyên vật liệu
+HHC,CTCP Bánh kẹo Hải Hà,HNX,thiết yếu
+HHP,CTCP HHP Global,HOSE,Nguyên vật liệu
+HHS,CTCP Đầu tư Dịch vụ Hoàng Huy,HOSE,Tiêu dùng không thiết yếu
+HHV,CTCP Đầu tư Hạ tầng Giao thông Đèo Cả,HOSE,Công nghiệp
+HID,CTCP Halcom Việt Nam,HOSE,Công nghiệp
+HII,CTCP An Tiến Industries,HOSE,Nguyên vật liệu
+HJS,CTCP Thủy điện Nậm Mu,HNX,Tiện ích
+HKT,CTCP QP Holdings,HNX,thiết yếu
+HLC,CTCP Than Hà Lầm - Vinacomin,HNX,Năng lượng
+HLD,CTCP Đầu tư và Phát triển Bất động sản Hudland,HNX,Bất động sản
+HMC,CTCP Kim khí Thành phố Hồ Chí Minh - VNSTEEL,HOSE,Nguyên vật liệu
+HMH,CTCP Hải Minh,HNX,Công nghiệp
+HMR,CTCP Đá Hoàng Mai,HNX,Nguyên vật liệu
+HNA,CTCP Thủy điện Hủa Na,HOSE,Tiện ích
+HOM,CTCP Xi măng VICEM Hoàng Mai,HNX,Nguyên vật liệu
+HPA,CTCP Phát triển Nông nghiệp Hòa Phát,HOSE,thiết yếu
+HPG,CTCP Tập đoàn Hòa Phát,HOSE,Nguyên vật liệu
+HPX,CTCP Đầu tư Hải Phát,HOSE,Bất động sản
+HQC,CTCP Tư vấn Thương mại Dịch vụ Địa Ốc Hoàng Quân,HOSE,Bất động sản
+HRC,CTCP Cao su Hòa Bình,HOSE,Nguyên vật liệu
+HSG,CTCP Tập đoàn Hoa Sen,HOSE,Nguyên vật liệu
+HSL,CTCP Công nghệ Sinh học Helios,HOSE,thiết yếu
+HT1,CTCP Xi Măng Vicem Hà Tiên,HOSE,Nguyên vật liệu
+HTC,CTCP Thương mại Hóc Môn,HNX,Tiêu dùng không thiết yếu
+HTG,Tổng Công ty cổ phần Dệt may Hòa Thọ,HOSE,Tiêu dùng không thiết yếu
+HTI,CTCP Đầu tư Phát triển Hạ tầng IDICO,HOSE,Công nghiệp
+HTL,CTCP Kỹ thuật và Ô tô Trường Long,HOSE,Tiêu dùng không thiết yếu
+HTN,CTCP Hưng Thịnh Incons,HOSE,Công nghiệp
+HTV,CTCP Logistics Vicem,HOSE,Công nghiệp
+HU1,CTCP Đầu tư và Xây dựng HUD1,HOSE,Công nghiệp
+HUB,CTCP Xây lắp Thừa Thiên Huế,HOSE,Nguyên vật liệu
+HUT,CTCP Tasco,HNX,Tiêu dùng không thiết yếu
+HVH,CTCP Đầu tư và Công nghệ HVC,HOSE,Công nghiệp
+HVN,Tổng Công ty Hàng không Việt Nam - CTCP,HOSE,Công nghiệp
+HVT,CTCP Hóa chất Việt Trì,HNX,Nguyên vật liệu
+ICG,CTCP Xây dựng Sông Hồng,HNX,Công nghiệp
+ICT,CTCP Viễn thông - Tin học Bưu điện,HOSE,Dịch vụ truyền thông
+IDC,Tổng Công ty IDICO - CTCP,HNX,Bất động sản
+IDI,CTCP Đầu tư và Phát triển Đa Quốc Gia - IDI,HOSE,thiết yếu
+IDJ,CTCP Đầu tư IDJ Việt Nam,HNX,Bất động sản
+IDV,CTCP Phát triển Hạ tầng Vĩnh Phúc,HNX,Bất động sản
+IJC,CTCP Phát triển Hạ tầng Kỹ thuật,HOSE,Bất động sản
+ILB,CTCP ICD Tân Cảng - Long Bình,HOSE,Công nghiệp
+IMP,CTCP Dược phẩm Imexpharm,HOSE,Chăm sóc sức khỏe
+INC,CTCP Tư vấn Đầu tư IDICO,HNX,Công nghiệp
+INN,CTCP Bao bì và In Nông nghiệp,HNX,Nguyên vật liệu
+IPA,CTCP Tập đoàn Đầu tư I.P.A,HNX,Công nghiệp
+ITC,CTCP Đầu tư và Kinh doanh Nhà,HOSE,Bất động sản
+ITD,CTCP Công nghệ ITD,HOSE,Công nghệ thông tin
+ITQ,CTCP Tập đoàn Thiên Quang,HNX,Nguyên vật liệu
+IVS,CTCP Chứng khoán Guotai Haitong (Việt Nam),HNX,Tài chính
+JVC,CTCP Đầu tư và Phát triển Y tế Việt Nhật,HOSE,Chăm sóc sức khỏe
+KBC,Tổng Công ty Phát triển Đô thị Kinh Bắc - CTCP,HOSE,Bất động sản
+KDC,CTCP Tập đoàn KIDO,HOSE,thiết yếu
+KDH,CTCP Đầu tư và Kinh doanh Nhà Khang Điền,HOSE,Bất động sản
+KDM,CTCP Tập Đoàn GCL,HNX,Tiêu dùng không thiết yếu
+KHG,CTCP Tập đoàn Khải Hoàn Land,HOSE,Bất động sản
+KHP,CTCP Điện lực Khánh Hòa,HOSE,Tiện ích
+KHS,CTCP Kiên Hùng,HNX,thiết yếu
+KKC,CTCP Tập Đoàn Thành Thái,HNX,Nguyên vật liệu
+KLB,Ngân hàng TMCP Kiên Long,HOSE,Tài chính
+KMR,CTCP Mirae,HOSE,Tiêu dùng không thiết yếu
+KMT,CTCP Kim khí Miền Trung,HNX,Tiêu dùng không thiết yếu
+KOS,CTCP KOSY,HOSE,Tiện ích
+KSB,CTCP Khoáng sản và Xây dựng Bình Dương,HOSE,Nguyên vật liệu
+KSD,CTCP Đầu tư DNA,HNX,Tiêu dùng không thiết yếu
+KSF,CTCP Tập đoàn Sunshine,HNX,Bất động sản
+KST,CTCP KASATI,HNX,Dịch vụ truyền thông
+KSV,Tổng Công ty Khoáng sản TKV - CTCP,HNX,Nguyên vật liệu
+KTS,CTCP Đường Kon Tum,HNX,thiết yếu
+L10,CTCP Lilama 10,HOSE,Công nghiệp
+L14,CTCP Licogi 14,HNX,Tiêu dùng không thiết yếu
+L18,CTCP Đầu tư và Xây dựng Số 18,HNX,Công nghiệp
+L40,CTCP Đầu Tư và Xây dựng 40,HNX,Công nghiệp
+LAF,CTCP Chế biến hàng Xuất khẩu Long An,HOSE,thiết yếu
+LAS,CTCP Supe Phốt phát và Hóa chất Lâm Thao,HNX,Nguyên vật liệu
+LBE,CTCP Thương mại và Dịch vụ LVA,HNX,Dịch vụ truyền thông
+LBM,CTCP Khoáng sản và Vật liệu Xây dựng Lâm Đồng,HOSE,Nguyên vật liệu
+LCD,CTCP Lắp máy - Thí nghiệm Cơ điện,HNX,Công nghiệp
+LCG,CTCP Lizen,HOSE,Công nghiệp
+LDG,CTCP Đầu tư LDG,HOSE,Bất động sản
+LDP,CTCP Dược Lâm Đồng (Ladophar),HNX,Chăm sóc sức khỏe
+LGC,CTCP Đầu tư Cầu đường CII,HOSE,Công nghiệp
+LGL,CTCP Đầu tư và Phát triển Đô thị Long Giang,HOSE,Bất động sản
+LHC,CTCP Đầu tư và Xây dựng Thủy lợi Lâm Đồng,HNX,Công nghiệp
+LHG,CTCP Long Hậu,HOSE,Bất động sản
+LIG,CTCP Licogi 13,HNX,Công nghiệp
+LIX,CTCP LIX,HOSE,thiết yếu
+LM8,CTCP Lilama 18,HOSE,Công nghiệp
+LPB,Ngân hàng TMCP Lộc Phát Việt Nam,HOSE,Tài chính
+LPS,CTCP Chứng khoán LPS,HOSE,Tài chính
+LSS,CTCP Mía Đường Lam Sơn,HOSE,thiết yếu
+MAC,CTCP Tập đoàn Macstar,HNX,Công nghiệp
+MAS,CTCP Dịch vụ Hàng không Sân bay Đà Nẵng,HNX,Công nghiệp
+MBB,Ngân hàng TMCP Quân đội,HOSE,Tài chính
+MBG,CTCP Tập đoàn MBG,HNX,Tiêu dùng không thiết yếu
+MBS,CTCP Chứng khoán MB,HNX,Tài chính
+MCC,CTCP Gạch ngói Cao cấp,HNX,Nguyên vật liệu
+MCF,CTCP Xây lắp Cơ khí và Lương thực Thực phẩm,HNX,thiết yếu
+MCH,CTCP Hàng tiêu dùng Masan,HOSE,thiết yếu
+MCM,CTCP Giống Bò sữa Mộc Châu,HOSE,thiết yếu
+MCO,CTCP Đầu tư và Xây dựng BDC Việt Nam,HNX,Công nghiệp
+MCP,CTCP In và Bao bì Mỹ Châu,HOSE,Nguyên vật liệu
+MDC,CTCP Than Mông Dương - Vinacomin,HNX,Năng lượng
+MDG,CTCP Miền Đông,HOSE,Nguyên vật liệu
+MED,CTCP Dược Trung ương Mediplantex,HNX,Chăm sóc sức khỏe
+MEL,CTCP Thép Mê Lin,HNX,Nguyên vật liệu
+MHC,CTCP MHC,HOSE,Công nghiệp
+MIC,CTCP Kỹ nghệ Khoáng sản Quảng Nam,HNX,Nguyên vật liệu
+MIG,Tổng Công ty cổ phần Bảo hiểm Quân Đội,HOSE,Tài chính
+MKV,CTCP Dược thú Y Cai Lậy,HNX,Chăm sóc sức khỏe
+MSB,Ngân hàng TMCP Hàng hải Việt Nam,HOSE,Tài chính
+MSH,CTCP May Sông Hồng,HOSE,Tiêu dùng không thiết yếu
+MSN,CTCP Tập đoàn Masan,HOSE,thiết yếu
+MST,CTCP Đầu tư MST,HNX,Công nghiệp
+MVB,Tổng Công ty Công nghiệp mỏ Việt Bắc TKV - CTCP,HNX,Năng lượng
+MWG,CTCP Đầu tư Thế giới Di động,HOSE,Tiêu dùng không thiết yếu
+MZG,CTCP Miza,HOSE,Nguyên vật liệu
+NAB,Ngân hàng TMCP Nam Á,HOSE,Tài chính
+NAF,CTCP Nafoods Group,HOSE,thiết yếu
+NAG,CTCP Tập đoàn Nagakawa,HNX,Tiêu dùng không thiết yếu
+NAP,CTCP Cảng Nghệ Tĩnh,HNX,Công nghiệp
+NAV,CTCP Nam Việt,HOSE,Tiêu dùng không thiết yếu
+NBB,CTCP Đầu tư Năm Bảy Bảy,HOSE,Bất động sản
+NBC,CTCP Than Núi Béo - Vinacomin,HNX,Năng lượng
+NBP,CTCP Nhiệt điện Ninh Bình,HNX,Tiện ích
+NBW,CTCP Cấp nước Nhà Bè,HNX,Tiện ích
+NCT,CTCP Dịch vụ Hàng hóa Nội Bài,HOSE,Công nghiệp
+NDN,CTCP Đầu tư Phát triển Nhà Đà Nẵng,HNX,Bất động sản
+NDX,CTCP Xây lắp Phát triển Nhà Đà Nẵng,HNX,Công nghiệp
+NET,CTCP Bột giặt NET,HNX,thiết yếu
+NFC,CTCP Phân lân Ninh Bình,HNX,Nguyên vật liệu
+NHA,Tổng Công ty Đầu tư Phát triển Nhà và Đô thị Nam Hà Nội,HOSE,Bất động sản
+NHC,CTCP Gạch ngói Nhị Hiệp,HNX,Nguyên vật liệu
+NHH,CTCP Nhựa Hà Nội,HOSE,Nguyên vật liệu
+NHT,CTCP Sản xuất và Thương mại Nam Hoa,HOSE,Nguyên vật liệu
+NKG,CTCP Thép Nam Kim,HOSE,Nguyên vật liệu
+NLG,CTCP Đầu tư Nam Long,HOSE,Bất động sản
+NNC,CTCP Đá Núi Nhỏ,HOSE,Nguyên vật liệu
+NO1,CTCP Tập đoàn 911,HOSE,Công nghiệp
+NRC,CTCP Tập đoàn Bất động sản Quốc gia,HNX,Bất động sản
+NSC,CTCP Tập đoàn Giống cây trồng Việt Nam,HOSE,thiết yếu
+NSH,CTCP Tập Đoàn Nhôm Sông Hồng Shalumi,HNX,Nguyên vật liệu
+NST,CTCP Ngân Sơn,HNX,thiết yếu
+NT2,CTCP Điện lực Dầu khí Nhơn Trạch 2,HOSE,Tiện ích
+NTC,CTCP Khu Công nghiệp Nam Tân Uyên,HOSE,Bất động sản
+NTH,CTCP Thủy điện Nước Trong,HNX,Tiện ích
+NTL,CTCP Phát triển Đô thị Từ Liêm,HOSE,Bất động sản
+NTP,CTCP Nhựa Thiếu niên Tiền Phong,HNX,Nguyên vật liệu
+NVB,Ngân hàng TMCP Quốc Dân,HNX,Tài chính
+NVL,CTCP Tập đoàn Đầu tư Địa ốc No Va,HOSE,Bất động sản
+NVT,CTCP Bất động sản Du lịch Ninh Vân Bay,HOSE,Tiêu dùng không thiết yếu
+OCB,Ngân hàng TMCP Phương Đông,HOSE,Tài chính
+OCH,CTCP One Capital Hospitality,HNX,thiết yếu
+OGC,CTCP Tập đoàn Đại Dương,HOSE,thiết yếu
+ONE,CTCP Công nghệ One,HNX,Dịch vụ truyền thông
+OPC,CTCP Dược phẩm OPC,HOSE,Chăm sóc sức khỏe
+ORS,CTCP Chứng khoán Tiên Phong,HOSE,Tài chính
+PAC,CTCP Pin Ắc quy Miền Nam,HOSE,Công nghiệp
+PAN,CTCP Tập đoàn PAN,HOSE,thiết yếu
+PBP,CTCP Bao bì Dầu khí Việt Nam,HNX,Nguyên vật liệu
+PC1,CTCP Tập Đoàn PC1,HOSE,Công nghiệp
+PCE,CTCP Phân bón và Hóa chất Dầu khí Miền Trung,HNX,Nguyên vật liệu
+PCH,CTCP Picomat Holding,HNX,Nguyên vật liệu
+PCT,CTCP Vận tải biển Global Pacific,HNX,Công nghiệp
+PDB,CTCP Tập đoàn Đầu tư Din Capital,HNX,Nguyên vật liệu
+PDN,CTCP Cảng Đồng Nai,HOSE,Công nghiệp
+PDR,CTCP Phát triển Bất động sản Phát Đạt,HOSE,Bất động sản
+PDV,CTCP Vận Tải Và Tiếp Vận Phương Đông Việt,HOSE,Công nghiệp
+PEN,CTCP Xây lắp III Petrolimex,HNX,Công nghiệp
+PET,Tổng Công ty cổ phần Dịch vụ Tổng hợp Dầu khí,HOSE,Tiêu dùng không thiết yếu
+PGC,Tổng Công ty Gas Petrolimex - CTCP,HOSE,Tiện ích
+PGD,CTCP Phân phối khí thấp áp Dầu khí Việt Nam,HOSE,Tiện ích
+PGI,Tổng Công ty cổ phần Bảo hiểm Petrolimex,HOSE,Tài chính
+PGN,CTCP Phụ Gia Nhựa,HNX,Nguyên vật liệu
+PGS,CTCP Kinh doanh Khí Miền Nam,HNX,Tiện ích
+PGT,CTCP PGT Holdings,HNX,Công nghiệp
+PGV,Tổng Công ty Phát điện 3 - CTCP,HOSE,Tiện ích
+PHC,CTCP Xây dựng Phục Hưng Holdings,HOSE,Công nghiệp
+PHN,CTCP Pin Hà Nội,HNX,Công nghiệp
+PHR,CTCP Cao su Phước Hòa,HOSE,Nguyên vật liệu
+PIA,CTCP Tin học Viễn thông Petrolimex,HNX,Công nghệ thông tin
+PIC,CTCP Đầu tư Điện lực 3,HNX,Tiện ích
+PIT,CTCP Xuất nhập khẩu Petrolimex,HOSE,thiết yếu
+PJC,CTCP Thương mại và Vận tải Petrolimex Hà Nội,HNX,Năng lượng
+PJT,CTCP Vận tải Xăng dầu Đường Thủy Petrolimex,HOSE,Năng lượng
+PLC,Tổng Công ty Hóa dầu Petrolimex - CTCP,HNX,Nguyên vật liệu
+PLP,CTCP Sản xuất và Công nghệ Nhựa Pha Lê,HOSE,Nguyên vật liệu
+PLX,Tập đoàn Xăng Dầu Việt Nam,HOSE,Năng lượng
+PMB,CTCP Phân bón và Hóa chất Dầu khí Miền Bắc,HNX,Nguyên vật liệu
+PMC,CTCP Dược phẩm Dược liệu Pharmedic,HNX,Chăm sóc sức khỏe
+PMG,CTCP Đầu tư và Sản xuất Petro Miền Trung,HOSE,Tiện ích
+PMP,CTCP Bao bì đạm Phú Mỹ,HNX,Nguyên vật liệu
+PMS,CTCP Cơ khí Xăng dầu,HNX,Năng lượng
+PNC,CTCP Văn hóa Phương Nam,HOSE,Tiêu dùng không thiết yếu
+PNJ,CTCP Vàng bạc Đá quý Phú Nhuận,HOSE,Tiêu dùng không thiết yếu
+POT,CTCP Thiết bị Bưu điện,HNX,Công nghệ thông tin
+POW,Tổng Công ty Điện lực Dầu khí Việt Nam - CTCP,HOSE,Tiện ích
+PPC,CTCP Nhiệt điện Phả Lại,HOSE,Tiện ích
+PPE,CTCP Tư vấn đầu tư PP Enterprise,HNX,Nguyên vật liệu
+PPP,CTCP Dược phẩm Phong Phú,HNX,Chăm sóc sức khỏe
+PPS,CTCP Dịch vụ Kỹ thuật Điện lực Dầu khí Việt Nam,HNX,Công nghiệp
+PPT,CTCP Petro Times,HNX,Năng lượng
+PPY,CTCP Xăng dầu Dầu khí Phú Yên,HNX,Năng lượng
+PRC,CTCP Logistics Portserco,HNX,Công nghiệp
+PRE,Tổng Công ty cổ phần Tái bảo hiểm Hà Nội,HNX,Tài chính
+PSC,CTCP Vận tải và Dịch vụ Petrolimex Sài Gòn,HNX,Năng lượng
+PSD,CTCP Dịch vụ Phân phối Tổng hợp Dầu khí,HNX,Tiêu dùng không thiết yếu
+PSE,CTCP Phân Bón và Hóa Chất Dầu khí Đông Nam Bộ,HNX,Nguyên vật liệu
+PSI,CTCP Chứng khoán Dầu khí,HNX,Tài chính
+PSW,CTCP Phân bón và Hóa chất Dầu khí Tây Nam Bộ,HNX,Nguyên vật liệu
+PTB,CTCP Phú Tài,HOSE,Nguyên vật liệu
+PTC,CTCP Đầu Tư Icapital,HOSE,Công nghiệp
+PTD,CTCP Thiết kế Xây dựng Thương mại Phúc Thịnh,HNX,Công nghiệp
+PTI,Tổng Công ty cổ phần Bảo hiểm Bưu điện,HNX,Tài chính
+PTL,CTCP Victory Group,HOSE,Bất động sản
+PTS,CTCP Vận tải và Dịch vụ Petrolimex Hải Phòng,HNX,Công nghiệp
+PTX,CTCP Vận tải và Dịch vụ Petrolimex Nghệ Tĩnh,HNX,Năng lượng
+PV2,CTCP Genea Capital,HNX,Tài chính
+PVB,CTCP Bọc ống Dầu khí Việt Nam,HNX,Năng lượng
+PVC,Tổng Công ty Hóa chất và Dịch vụ Dầu khí - CTCP,HNX,Năng lượng
+PVD,Tổng Công ty cổ phần Khoan và Dịch vụ khoan Dầu khí,HOSE,Năng lượng
+PVG,CTCP Kinh doanh LPG Việt Nam,HNX,Tiện ích
+PVI,CTCP PVI,HNX,Tài chính
+PVP,CTCP Vận tải Dầu khí Thái Bình Dương,HOSE,Năng lượng
+PVS,Tổng Công ty cổ phần Dịch vụ Kỹ thuật Dầu khí Việt Nam,HNX,Năng lượng
+PVT,Tổng Công ty cổ phần Vận tải Dầu khí,HOSE,Năng lượng
+QCG,CTCP Quốc Cường Gia Lai,HOSE,Bất động sản
+QHD,CTCP Que hàn điện Việt Đức,HNX,Công nghiệp
+QNP,CTCP Cảng Quy Nhơn,HOSE,Công nghiệp
+QST,CTCP Sách và Thiết bị Trường học Quảng Ninh,HNX,Dịch vụ truyền thông
+QTC,CTCP Công trình Giao thông Vận tải Quảng Nam,HNX,Công nghiệp
+RAL,CTCP Bóng đèn Phích nước Rạng Đông,HOSE,Công nghiệp
+RCL,CTCP Địa ốc Chợ Lớn,HNX,Bất động sản
+REE,CTCP Cơ Điện Lạnh,HOSE,Tiện ích
+RYG,CTCP Sản xuất và Đầu tư Hoàng Gia,HOSE,Nguyên vật liệu
+S4A,CTCP Thủy điện Sê San 4A,HOSE,Tiện ích
+S55,CTCP Sông Đà 505,HNX,Công nghiệp
+S99,CTCP SCI,HNX,Công nghiệp
+SAB,Tổng Công ty cổ phần Bia - Rượu - Nước giải khát Sài Gòn,HOSE,thiết yếu
+SAF,CTCP Lương thực Thực phẩm Safoco,HNX,thiết yếu
+SAM,CTCP SAM Holdings,HOSE,Công nghiệp
+SAV,CTCP Hợp tác Kinh tế và Xuất nhập khẩu Savimex,HOSE,Tiêu dùng không thiết yếu
+SBA,CTCP Sông Ba,HOSE,Tiện ích
+SBG,CTCP Tập đoàn Cơ khí Công nghệ cao Siba,HOSE,Công nghiệp
+SBT,CTCP Thành Thành Công - Biên Hòa,HOSE,thiết yếu
+SBV,CTCP Siam Brothers Việt Nam,HOSE,Tiêu dùng không thiết yếu
+SC5,CTCP Xây dựng Số 5,HOSE,Công nghiệp
+SCG,CTCP Tập đoàn Xây dựng SCG,HNX,Công nghiệp
+SCI,CTCP SCI E&C,HNX,Công nghiệp
+SCR,CTCP Địa ốc Sài Gòn Thương Tín,HOSE,Bất động sản
+SCS,CTCP Dịch vụ Hàng hóa Sài Gòn,HOSE,Công nghiệp
+SD5,CTCP Sông Đà 5,HNX,Công nghiệp
+SD9,CTCP Sông Đà 9,HNX,Tiện ích
+SDC,CTCP Tư vấn Sông Đà,HNX,Công nghiệp
+SDG,CTCP Sadico Cần Thơ,HNX,Nguyên vật liệu
+SDN,CTCP Sơn Đồng Nai,HNX,Nguyên vật liệu
+SDU,CTCP Đầu tư Xây dựng và Phát triển Đô thị Sông Đà,HNX,Bất động sản
+SEB,CTCP Đầu tư và Phát triển Điện Miền Trung,HNX,Tiện ích
+SED,CTCP Đầu tư và Phát triển Giáo dục Phương Nam,HNX,Dịch vụ truyền thông
+SFC,CTCP Nhiên liệu Sài Gòn,HOSE,Năng lượng
+SFG,CTCP Phân Bón Miền Nam,HOSE,Nguyên vật liệu
+SFI,CTCP Đại lý Vận tải SAFI,HOSE,Công nghiệp
+SFN,CTCP Dệt lưới Sài Gòn,HNX,Nguyên vật liệu
+SGC,CTCP Xuất nhập khẩu Sa Giang,HNX,thiết yếu
+SGD,CTCP Sách Giáo dục tại Thành phố Hồ Chí Minh,HNX,Dịch vụ truyền thông
+SGH,CTCP Khách sạn Sài Gòn,HNX,Tiêu dùng không thiết yếu
+SGN,CTCP Phục vụ Mặt đất Sài Gòn,HOSE,Công nghiệp
+SGR,CTCP Tổng CTCP Địa ốc Sài Gòn,HOSE,Bất động sản
+SGT,CTCP Công nghệ Viễn Thông Sài Gòn,HOSE,Dịch vụ truyền thông
+SHA,CTCP Sơn Hà Sài Gòn,HOSE,Công nghiệp
+SHB,Ngân hàng TMCP Sài Gòn - Hà Nội,HOSE,Tài chính
+SHE,CTCP Phát triển Năng lượng Sơn Hà,HNX,Công nghiệp
+SHI,CTCP Quốc tế Sơn Hà,HOSE,Công nghiệp
+SHN,CTCP Đầu tư Tổng hợp Hà Nội,HNX,Tiêu dùng không thiết yếu
+SHP,CTCP Thủy điện Miền Nam,HOSE,Tiện ích
+SHS,CTCP Chứng khoán Sài Gòn - Hà Nội,HNX,Tài chính
+SIP,CTCP Đầu tư Sài Gòn VRG,HOSE,Bất động sản
+SJ1,CTCP Nông nghiệp Hùng Hậu,HNX,thiết yếu
+SJD,CTCP Thủy điện Cần Đơn,HOSE,Tiện ích
+SJE,CTCP Sông Đà 11,HNX,Công nghiệp
+SJS,CTCP SJ Group,HOSE,Bất động sản
+SKG,CTCP Tàu cao tốc Superdong - Kiên Giang,HOSE,Công nghiệp
+SLS,CTCP Mía Đường Sơn La,HNX,thiết yếu
+SMA,CTCP Thiết bị Phụ tùng Sài Gòn,HOSE,Tiện ích
+SMB,CTCP Bia Sài Gòn - Miền Trung,HOSE,thiết yếu
+SMC,CTCP Đầu tư Thương mại SMC,HOSE,Nguyên vật liệu
+SMN,CTCP Sách và Thiết bị Giáo dục Miền Nam,HNX,Dịch vụ truyền thông
+SMT,CTCP Onesphere,HNX,Công nghệ thông tin
+SPC,CTCP Bảo vệ Thực vật Sài Gòn,HNX,Nguyên vật liệu
+SPM,CTCP SPM,HOSE,Chăm sóc sức khỏe
+SRA,CTCP Sara Việt Nam,HNX,Chăm sóc sức khỏe
+SRC,CTCP Cao su Sao Vàng,HOSE,Tiêu dùng không thiết yếu
+SRF,CTCP SEAREFICO,HOSE,Công nghiệp
+SSB,Ngân hàng TMCP Đông Nam Á,HOSE,Tài chính
+SSC,CTCP Giống cây trồng Miền Nam,HOSE,thiết yếu
+SSI,CTCP Chứng khoán SSI,HOSE,Tài chính
+SSM,CTCP Chế tạo kết cấu Thép Vneco.SSM,HNX,Nguyên vật liệu
+ST8,CTCP Tập đoàn ST8,HOSE,Tiêu dùng không thiết yếu
+STB,Ngân hàng TMCP Sài Gòn Tài Lộc,HOSE,Tài chính
+STC,CTCP Sách và Thiết bị Trường học Thành phố Hồ Chí Minh,HNX,Dịch vụ truyền thông
+STG,CTCP Kho vận Miền Nam,HOSE,Công nghiệp
+STK,CTCP Sợi Thế Kỷ,HOSE,Tiêu dùng không thiết yếu
+STP,CTCP Công nghiệp Thương mại Sông Đà,HNX,Nguyên vật liệu
+SVC,CTCP Dịch vụ Tổng hợp Sài Gòn,HOSE,Tiêu dùng không thiết yếu
+SVD,CTCP Đầu tư & Thương mại Vũ Đăng,HOSE,Tiêu dùng không thiết yếu
+SVN,CTCP Tập đoàn Vexilla Việt Nam,HNX,thiết yếu
+SVT,CTCP Công nghệ Sài Gòn Viễn Đông,HOSE,Nguyên vật liệu
+SZB,CTCP Sonadezi Long Bình,HNX,Bất động sản
+SZC,CTCP Sonadezi Châu Đức,HOSE,Bất động sản
+SZL,CTCP Sonadezi Long Thành,HOSE,Bất động sản
+TA9,CTCP Xây lắp Thành An 96,HNX,Công nghiệp
+TAL,CTCP Đầu tư Bất động sản Taseco,HOSE,Bất động sản
+TBC,CTCP Thủy điện Thác Bà,HOSE,Tiện ích
+TCB,Ngân hàng TMCP Kỹ thương Việt Nam,HOSE,Tài chính
+TCH,CTCP Đầu tư Dịch vụ Tài chính Hoàng Huy,HOSE,Bất động sản
+TCI,CTCP Chứng khoán Thành Công,HOSE,Tài chính
+TCL,CTCP Đại lý Giao nhận Vận tải Xếp dỡ Tân Cảng,HOSE,Công nghiệp
+TCM,CTCP Dệt may - Đầu tư - Thương mại Thành Công,HOSE,Tiêu dùng không thiết yếu
+TCO,CTCP Janus Group,HOSE,thiết yếu
+TCR,CTCP Công nghiệp Gốm sứ Taicera,HOSE,Nguyên vật liệu
+TCT,CTCP Cáp treo Núi Bà Tây Ninh,HOSE,Công nghiệp
+TCX,CTCP Chứng khoán Kỹ Thương,HOSE,Tài chính
+TD6,CTCP Than Đèo Nai - Cọc Sáu - TKV,HNX,Năng lượng
+TDC,CTCP Kinh doanh và Phát triển Bình Dương,HOSE,Bất động sản
+TDG,CTCP Đầu tư TDG Global,HOSE,Tiện ích
+TDH,CTCP Phát triển Nhà Thủ Đức,HOSE,Bất động sản
+TDM,CTCP Nước Thủ Dầu Một,HOSE,Tiện ích
+TDP,CTCP Thuận Đức,HOSE,Nguyên vật liệu
+TDT,CTCP Đầu tư và Phát triển TDT,HNX,Tiêu dùng không thiết yếu
+TDW,CTCP Cấp nước Thủ Đức,HOSE,Tiện ích
+TEG,CTCP Trường Thành Energy Group,HOSE,Công nghiệp
+TET,CTCP Bất động sản Pristie,HNX,Tiêu dùng không thiết yếu
+TFC,CTCP Trang,HNX,thiết yếu
+THB,CTCP Bia Hà Nội - Thanh Hóa,HNX,thiết yếu
+THD,CTCP Thaiholdings,HNX,Công nghiệp
+THG,CTCP Đầu tư và Xây dựng Tiền Giang,HOSE,Nguyên vật liệu
+THS,CTCP Thanh Hoa - Sông Đà,HNX,Tiêu dùng không thiết yếu
+THT,CTCP Than Hà Tu - Vinacomin,HNX,Năng lượng
+TIG,CTCP Tập đoàn Đầu tư Thăng Long,HNX,Bất động sản
+TIP,CTCP Phát triển Khu Công nghiệp Tín Nghĩa,HOSE,Bất động sản
+TIX,CTCP Sản xuất Kinh doanh Xuất nhập khẩu Dịch vụ và Đầu tư Tân Bình,HOSE,Bất động sản
+TJC,CTCP Dịch vụ Vận tải và Thương mại,HNX,Công nghiệp
+TKU,CTCP Công nghiệp Tung Kuang,HNX,Nguyên vật liệu
+TLD,CTCP Đầu tư Xây dựng và Phát triển Đô thị Thăng Long,HOSE,Nguyên vật liệu
+TLG,CTCP Tập đoàn Thiên Long,HOSE,Công nghiệp
+TLH,CTCP Tập đoàn Thép Tiến Lên,HOSE,Nguyên vật liệu
+TMB,CTCP Kinh doanh Than Miền Bắc - Vinacomin,HNX,Năng lượng
+TMC,CTCP Thương mại Xuất nhập khẩu Thủ Đức,HNX,Tiêu dùng không thiết yếu
+TMP,CTCP Thủy điện Thác Mơ,HOSE,Tiện ích
+TMS,CTCP Transimex,HOSE,Công nghiệp
+TMT,CTCP Ô tô TMT,HOSE,Tiêu dùng không thiết yếu
+TMX,CTCP VICEM Thương mại Xi măng,HNX,Nguyên vật liệu
+TN1,CTCP Rox Key Holdings,HOSE,Bất động sản
+TNC,CTCP Cao su Thống Nhất,HOSE,Nguyên vật liệu
+TNG,CTCP Đầu tư và Thương mại TNG,HNX,Tiêu dùng không thiết yếu
+TNH,CTCP Tập đoàn Bệnh viện TNH,HOSE,Chăm sóc sức khỏe
+TNI,CTCP Tập đoàn Thành Nam,HOSE,Nguyên vật liệu
+TNT,CTCP Tập đoàn TNT,HOSE,Nguyên vật liệu
+TOT,CTCP Transimex Logistics,HNX,Công nghiệp
+TPB,Ngân hàng TMCP Tiên Phong,HOSE,Tài chính
+TPC,CTCP Nhựa Tân Đại Hưng,HOSE,Nguyên vật liệu
+TPP,CTCP Tân Phú Việt Nam,HNX,Nguyên vật liệu
+TRA,CTCP Traphaco,HOSE,Chăm sóc sức khỏe
+TRC,CTCP Cao su Tây Ninh,HOSE,Nguyên vật liệu
+TSA,CTCP Đầu tư và Xây lắp Trường Sơn,HOSE,Công nghiệp
+TSB,CTCP Ắc quy Tia Sáng,HNX,Công nghiệp
+TSC,CTCP Vật tư Kỹ thuật nông nghiệp Cần Thơ,HOSE,Tiêu dùng không thiết yếu
+TTA,CTCP Đầu tư Xây dựng và Phát triển Trường Thành,HOSE,Tiện ích
+TTC,CTCP Gạch men Thanh Thanh,HNX,Nguyên vật liệu
+TTE,CTCP Đầu tư Năng lượng Trường Thịnh,HOSE,Tiện ích
+TTF,CTCP Tập đoàn Kỹ nghệ gỗ Trường Thành,HOSE,Tiêu dùng không thiết yếu
+TTH,CTCP Thương mại và Dịch vụ Tiến Thành,HNX,Tiêu dùng không thiết yếu
+TTL,Tổng Công ty Thăng Long - CTCP,HNX,Công nghiệp
+TTT,CTCP Du lịch - Thương mại Tây Ninh,HNX,Công nghiệp
+TV2,CTCP Tư vấn Xây dựng Điện 2,HOSE,Công nghiệp
+TV3,CTCP Tư vấn Xây dựng Điện 3,HNX,Công nghiệp
+TV4,CTCP Tư vấn Xây dựng Điện 4,HNX,Công nghiệp
+TVB,CTCP Chứng khoán T-Cap,HOSE,Tài chính
+TVC,CTCP Tập đoàn Quản lý tài sản T-Corp,HNX,Tài chính
+TVD,CTCP Than Vàng Danh - Vinacomin,HNX,Năng lượng
+TVS,CTCP Chứng khoán Thiên Việt,HOSE,Tài chính
+TVT,Tổng Công ty Việt Thắng - CTCP,HOSE,Tiêu dùng không thiết yếu
+TXM,CTCP VICEM Thạch cao Xi măng,HNX,Nguyên vật liệu
+TYA,CTCP Dây và Cáp Điện Taya Việt Nam,HOSE,Công nghiệp
+UIC,CTCP Đầu tư Phát triển Nhà và Đô thị IDICO,HOSE,Tiện ích
+UNI,CTCP Đầu Tư Và Phát Triển Sao Mai Việt,HNX,Bất động sản
+V12,CTCP Xây dựng Số 12,HNX,Công nghiệp
+V21,CTCP Vinaconex 21,HNX,Tiêu dùng không thiết yếu
+VAB,Ngân hàng TMCP Việt Á,HOSE,Tài chính
+VBB,Ngân hàng TMCP Việt Nam Thương Tín,HOSE,Tài chính
+VBC,CTCP Nhựa - Bao bì Vinh,HNX,Nguyên vật liệu
+VC1,CTCP Xây dựng Số 1,HNX,Công nghiệp
+VC2,CTCP Đầu tư và Xây dựng Vina2,HNX,Công nghiệp
+VC3,CTCP Tập đoàn Nam Mê Kông,HNX,Bất động sản
+VC6,CTCP Xây dựng và Đầu tư Visicons,HNX,Công nghiệp
+VC7,CTCP Tập đoàn BGI,HNX,Tiêu dùng không thiết yếu
+VC9,CTCP Xây dựng số 9 - VC9,HNX,Công nghiệp
+VCA,CTCP Thép VICASA,HOSE,Nguyên vật liệu
+VCB,Ngân hàng TMCP Ngoại thương Việt Nam,HOSE,Tài chính
+VCC,CTCP Vinaconex 25,HNX,Công nghiệp
+VCF,CTCP Vinacafé Biên Hòa,HOSE,thiết yếu
+VCG,Tổng Công ty cổ phần Xuất nhập khẩu và Xây dựng Việt Nam,HOSE,Công nghiệp
+VCI,CTCP Chứng khoán Vietcap,HOSE,Tài chính
+VCK,CTCP Chứng khoán VPS,HOSE,Tài chính
+VCM,CTCP BV Life,HNX,Tiêu dùng không thiết yếu
+VCS,CTCP Vicostone,HNX,Nguyên vật liệu
+VDL,CTCP Thực phẩm Lâm Đồng,HNX,thiết yếu
+VDP,CTCP Dược phẩm Trung ương VIDIPHA,HOSE,Chăm sóc sức khỏe
+VDS,CTCP Chứng khoán Rồng Việt,HOSE,Tài chính
+VE1,CTCP Xây dựng Điện VNECO 1,HNX,Công nghiệp
+VE3,CTCP Xây dựng Điện VNECO 3,HNX,Công nghiệp
+VE4,CTCP Xây dựng Điện VNECO4,HNX,Công nghiệp
+VFG,CTCP Khử trùng Việt Nam,HOSE,Nguyên vật liệu
+VFS,CTCP Chứng khoán Nhất Việt,HNX,Tài chính
+VGC,Tổng Công ty Viglacera - CTCP,HOSE,Công nghiệp
+VGP,CTCP Cảng Rau Quả,HNX,thiết yếu
+VGS,CTCP Ống thép Việt - Đức VG PIPE,HNX,Nguyên vật liệu
+VHC,CTCP Vĩnh Hoàn,HOSE,thiết yếu
+VHE,CTCP Dược liệu và Thực phẩm Việt Nam,HNX,thiết yếu
+VHL,CTCP Viglacera Hạ Long,HNX,Nguyên vật liệu
+VHM,CTCP Vinhomes,HOSE,Bất động sản
+VIB,Ngân hàng TMCP Quốc tế Việt Nam,HOSE,Tài chính
+VIC,Tập đoàn VINGROUP - CTCP,HOSE,Bất động sản
+VID,CTCP Đầu tư Phát triển Thương mại Viễn Đông,HOSE,Nguyên vật liệu
+VIF,Tổng Công ty Lâm nghiệp Việt Nam - CTCP,HNX,Nguyên vật liệu
+VIG,CTCP Chứng khoán Đầu tư tài chính Việt Nam,HNX,Tài chính
+VIP,CTCP Vận tải Xăng dầu VIPCO,HOSE,Năng lượng
+VIT,CTCP Viglacera Tiên Sơn,HNX,Nguyên vật liệu
+VIX,CTCP Chứng khoán VIX,HOSE,Tài chính
+VJC,CTCP Hàng không Vietjet,HOSE,Công nghiệp
+VLA,CTCP Đầu tư và Phát triển Công nghệ Văn Lang,HNX,Tiêu dùng không thiết yếu
+VMC,CTCP Vimeco,HNX,Công nghiệp
+VMD,CTCP Y Dược phẩm Vimedimex,HOSE,Chăm sóc sức khỏe
+VMS,CTCP Phát triển Hàng Hải,HNX,Công nghiệp
+VNC,CTCP Tập đoàn Vinacontrol,HNX,Công nghiệp
+VND,CTCP Chứng khoán VNDIRECT,HOSE,Tài chính
+VNF,CTCP Vinafreight,HNX,Công nghiệp
+VNG,CTCP Du lịch Thành Thành Công,HOSE,Tiêu dùng không thiết yếu
+VNL,CTCP Logistics Vinalink,HOSE,Công nghiệp
+VNM,CTCP Sữa Việt Nam,HOSE,thiết yếu
+VNR,Tổng Công ty cổ phần Tái Bảo hiểm Quốc gia Việt Nam,HNX,Tài chính
+VNS,CTCP Ánh Dương Việt Nam,HOSE,Công nghiệp
+VNT,CTCP Giao nhận Vận tải Ngoại thương,HNX,Công nghiệp
+VOS,CTCP Vận tải Biển Việt Nam,HOSE,Công nghiệp
+VPB,Ngân hàng TMCP Việt Nam Thịnh Vượng,HOSE,Tài chính
+VPD,CTCP Phát triển Điện lực Việt Nam,HOSE,Tiện ích
+VPG,CTCP Đầu tư Thương mại Xuất nhập khẩu Việt Phát,HOSE,Nguyên vật liệu
+VPH,CTCP Vạn Phát Hưng,HOSE,Bất động sản
+VPI,CTCP Phát triển Bất động sản Văn Phú,HOSE,Bất động sản
+VPL,CTCP Vinpearl,HOSE,Tiêu dùng không thiết yếu
+VPS,CTCP Thuốc sát trùng Việt Nam,HOSE,Nguyên vật liệu
+VPX,CTCP Chứng khoán VPBank,HOSE,Tài chính
+VRC,CTCP Bất động sản và Đầu tư VRC,HOSE,Bất động sản
+VRE,CTCP Vincom Retail,HOSE,Bất động sản
+VSA,CTCP Đại lý Hàng hải Việt Nam,HNX,Công nghiệp
+VSC,CTCP Container Việt Nam,HOSE,Công nghiệp
+VSH,CTCP Thủy điện Vĩnh Sơn - Sông Hinh,HOSE,Tiện ích
+VSI,CTCP Đầu tư và Xây dựng Cấp thoát nước,HOSE,Công nghiệp
+VSM,CTCP Container Miền Trung,HNX,Công nghiệp
+VTB,CTCP Viettronics Tân Bình,HOSE,Tiêu dùng không thiết yếu
+VTC,CTCP Viễn thông VTC,HNX,Dịch vụ truyền thông
+VTH,CTCP Dây cáp Điện Việt Thái,HNX,Công nghiệp
+VTJ,CTCP Thương mại và Đầu tư VI NA TA BA,HNX,Tiêu dùng không thiết yếu
+VTO,CTCP Vận tải Xăng dầu Vitaco,HOSE,Năng lượng
+VTP,Tổng Công ty cổ phần Bưu chính Viettel,HOSE,Công nghiệp
+VTV,CTCP Năng lượng và Môi trường VICEM,HNX,Năng lượng
+VTZ,CTCP Sản xuất và Thương mại Nhựa Việt Thành,HNX,Nguyên vật liệu
+VVS,CTCP Đầu tư phát triển máy Việt Nam,HOSE,Tiêu dùng không thiết yếu
+WCS,CTCP Bến xe Miền Tây,HNX,Công nghiệp
+WSS,CTCP Chứng khoán Phố Wall,HNX,Tài chính
+X20,CTCP X20,HNX,Tiêu dùng không thiết yếu
+YBM,CTCP YBM,HOSE,Nguyên vật liệu
+YEG,CTCP Tập đoàn Yeah1,HOSE,Dịch vụ truyền thông

@@ -4,21 +4,21 @@ thay `tao_du_lieu_mau`/`nap_du_lieu_mau`. KHÔNG tính lại gì ngoài việc T
 tái tạo chuỗi IC theo ngày của R2 để ghép với L1 cho kiểm định H1.
 
 **Phạm vi S3 (quyết định người dùng, D107):** dựng `rank_scores` (L1, mọi $h$), `trend_scores` (T2,
-mọi $h$), `topk_a1` (A1, CHỈ $h=5$ — 4.13 chỉ xây dựng và đánh giá A1 ở $h=5$, không có lựa chọn
-top-K kiểu A1 nào ở $h=10, 21$).
+mọi $h$).
 
-**`test_results` (cho `ket_qua`, bước S8, kế hoạch D109, triển khai 17/11/2026):** dựng bằng
-`vnrank.evaluation.system_results.build_system_results_table` — tái dùng CHÍNH `l1_test`/`t2_a1`
-đã tính ở vòng lặp $h=5$ dưới đây (không tính lại walk-forward lần hai). Bảng 27 dòng (A1/B0/B2 ×
-$K\\in\\{5,10,20\\}$ × mức chi phí), CHỈ ở $h=5$ (A1 chỉ thật ở $h=5$ — xem quyết định 2,
-`system_results.py` đầu file; `ket_qua(h=10$ hoặc $21, ...)` báo lỗi toàn bộ, sửa kèm
-`read_functions.ket_qua`, cùng tinh thần D107 đã làm cho `xep_hang`/`xu_huong`).
+[SỬA, D144, 26/11/2026] **`topk_a1` (A1) và `test_results` (bảng `ket_qua`) nay dựng cho CẢ BA $h$**
+(5, 10, 21), không chỉ $h=5$ như ban đầu (D107, vì 4.13 chỉ xây dựng/đánh giá H4 ở $h=5$). Đây là mở
+rộng theo góp ý giảng viên (D144): hệ thống MINH HỌA cho xem được xếp hạng/kết quả ở cả ba khung thời
+gian, nhưng KHÔNG tái mở kết luận H4 chính thức — kết luận nghiên cứu (hiệu chỉnh Holm, DSR/PBO) vẫn
+chỉ dựa trên $h=5$ như đã báo cáo và gửi giảng viên trước đó. Về mặt kỹ thuật, `rank_scores`/
+`trend_scores` (L1/T2) VỐN ĐÃ được tính đủ cho cả ba $h$ ngay trong vòng lặp dưới đây từ trước — chỉ
+có bước chọn A1 (`two_stage_select`) và bảng kết quả (`build_system_results_table`) từng bị khoá
+cứng `if h == A1_HORIZON`; D144 gỡ khoá này, không cần tính toán walk-forward nặng nào mới.
 
-**Hệ quả cho `read_functions.py` (sửa kèm trong D107):** `_luoi_ngay`/`_ngay_gan_nhat` (lưới ngày
-quyết định của CẢ `xep_hang` lẫn `xu_huong`) lấy từ `topk_a1`, vốn chỉ có ở $h=5$ với artefact thật —
-`xep_hang`/`xu_huong` nay trả `{"loi": ...}` rõ ràng cho $h=10, 21$ thay vì lỗi hệ thống
-(`IndexError`/`ValueError` khi lưới ngày rỗng), ĐÚNG như người dùng chọn, nhưng KHÁC `system_architecture.md`
-mục 4.2/4.3 (ghi $h \\in \\{5, 10, 21\\}$ luôn hợp lệ) — giới hạn đã biết, cần cô/hội đồng chấp nhận.
+**Hệ quả cho `read_functions.py`:** `_luoi_ngay`/`_ngay_gan_nhat` (lưới ngày quyết định của CẢ
+`xep_hang` lẫn `xu_huong`) lấy từ `topk_a1` — nay có lưới ngày cho cả ba $h$, nên `xep_hang`/
+`xu_huong`/`ket_qua` không còn báo lỗi "chưa có dữ liệu A1" cho $h=10, 21$ nữa, đúng
+`system_architecture.md` mục 4.2/4.3.
 
 **Mã băm cấu hình (`ma_bam`):** theo `system_architecture.md` mục 8.6, "không sinh mã băm mới" —
 đọc từ `code/data/processed/system_artifact_manifest.json` (ghi MỘT LẦN bởi `write_manifest()`,
@@ -47,7 +47,9 @@ CONFIG_PATH = CODE_ROOT / "config" / "config.yaml"
 DATA_DIR = CODE_ROOT / "data" / "processed"
 
 DATASET_VERSION = "v20261107-ce5d2e5c"  # MANIFEST.md, D81 — mã băm nội dung 4 bảng dữ liệu đã đóng băng
-A1_HORIZON = 5  # A1 chỉ được xây dựng/đánh giá ở h=5 (4.13) — xem docstring đầu file
+# [SỬA, D144] Không còn dùng để khoá vòng lặp (topk_a1/test_results nay dựng cho mọi h) — giữ lại
+# chỉ để ghi nhớ: h=5 là khung H4 ĐÃ KIỂM ĐỊNH CHÍNH THỨC (4.13), các h khác chỉ là minh họa thêm.
+A1_HORIZON = 5
 
 
 def _frozen_params(frozen: pd.DataFrame, family: str, h: int) -> dict:
@@ -97,9 +99,8 @@ def _load_manifest(data_dir: Path) -> dict:
 
 def build_real_artifact(config_path: Path = CONFIG_PATH, data_dir: Path = DATA_DIR) -> dict:
     """Dựng artefact THẬT: `rank_scores`/`trend_scores` (L1/T2, mọi $h$, tái tạo walk-forward từ
-    cấu hình đã đóng băng 4.7), `topk_a1` (A1, chỉ $h=5$, tái tạo đúng `trend_integration.py`
-    4.13), và `test_results` (A1/B0/B2 × $K$ × chi phí, CHỈ $h=5$ — bước S8, xem docstring đầu
-    file)."""
+    cấu hình đã đóng băng 4.7), `topk_a1` (A1, CẢ BA $h$, D144 — xem docstring đầu file), và
+    `test_results` (A1/B0/B2 × $K$ × chi phí, CẢ BA $h$, D144)."""
     with open(config_path, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
 
@@ -113,21 +114,25 @@ def build_real_artifact(config_path: Path = CONFIG_PATH, data_dir: Path = DATA_D
     test_start_date = splits.loc[splits["split"] == "test", "date"].min()
     test_end_date = splits.loc[splits["split"] == "test", "date"].max()
     calendar = sorted(splits["date"].unique())
-    rebalance_dates = build_rebalance_schedule(test_start_date, test_end_date, calendar, h=A1_HORIZON)
 
     gbdt_common = cfg["model_grid"]["gbdt_common"]
     fraction = cfg["data_split"]["early_stopping_fraction_gbdt"]
     refit_frequency = cfg["data_split"]["refit_frequency_sessions"]
     seed = cfg["seed"]
     top_m = cfg["trend_integration"]["top_M"]
-    k_a1 = cfg["trend_integration"]["K"]
+    # [SỬA, D145] topk_a1 (danh sách hiển thị ở xep_hang) trước đây chỉ chọn k_a1 = K chính (10) mã
+    # mỗi ngày — người dùng chọn K=20 ở giao diện thì head(20) trên nhóm chỉ có 10 dòng vẫn chỉ ra
+    # tối đa 10, trông như một giới hạn/lỗi. two_stage_select xếp hạng K mã trong cùng một pool
+    # top_M theo đúng một thứ tự (rerank theo p_diff), nên chọn k=max(K, K_sensitivity) = top_M lấy
+    # luôn TOÀN BỘ pool đã xếp hạng — head(K) ở read_functions.xep_hang sau đó tự cắt đúng K=5/10/20
+    # mà người dùng chọn, không cần đổi gì ở read_functions.py. KHÔNG ảnh hưởng test_results/ket_qua:
+    # system_results.py tự gọi two_stage_select lại với đúng từng K khi dựng bảng, không dùng lại
+    # topk_a1 này.
+    k_a1 = max(cfg["trend_integration"]["K"], *cfg["trend_integration"]["K_sensitivity"])
+    momentum_scores = momentum_test_scores()  # không phụ thuộc h — tính một lần, dùng lại cho mọi h
 
     rank_frames, trend_frames = [], []
-    topk_a1 = pd.DataFrame(columns=["t", "h", "hang", "ma", "san", "diem_xep_hang", "diem_xu_huong"])
-    test_results = pd.DataFrame(
-        columns=["h", "K", "muc_chi_phi", "cau_hinh", "rank_ic", "precision_at_k",
-                 "loi_suat_nam_hoa_rong", "sharpe_rong", "mdd", "turnover"]
-    )
+    topk_a1_frames, test_results_frames = [], []
 
     for h in cfg["horizons"]:
         labels_h = labels_all[labels_all["h"] == h]
@@ -164,35 +169,39 @@ def build_real_artifact(config_path: Path = CONFIG_PATH, data_dir: Path = DATA_D
             "p_giam": t2_test[-1],
         }))
 
-        if h == A1_HORIZON:
-            t2_a1 = t2_test.copy()
-            t2_a1["p_diff"] = t2_a1[1] - t2_a1[-1]
-            t2_a1 = t2_a1[["date", "symbol", "p_diff"]]
-            selected = two_stage_select(
-                l1_test[["date", "symbol", "score"]], t2_a1, "p_diff", top_m, k_a1,
-            )
-            enriched = selected.merge(l1_test, on=["date", "symbol"], how="inner").merge(
-                t2_a1, on=["date", "symbol"], how="inner"
-            )
-            rows = []
-            for date, group in enriched.groupby("date"):
-                ranked = group.sort_values("p_diff", ascending=False).reset_index(drop=True)
-                for pos, r in ranked.iterrows():
-                    rows.append({
-                        "t": date.strftime("%Y-%m-%d"), "h": h, "hang": pos + 1, "ma": r["symbol"],
-                        "diem_xep_hang": float(r["score"]), "diem_xu_huong": float(r["p_diff"]),
-                    })
-            topk_a1 = pd.DataFrame(rows)
+        # [SỬA, D144] Trước đây chỉ chạy khi `h == A1_HORIZON` (A1 chỉ thật ở h=5, D107/4.13) — nay
+        # chạy cho MỌI h (mở rộng giao diện minh họa theo góp ý giảng viên, KHÔNG tái mở H4 chính
+        # thức, xem docstring đầu file). rank_scores/trend_scores vốn đã tính đủ mọi h từ trước.
+        t2_a1 = t2_test.copy()
+        t2_a1["p_diff"] = t2_a1[1] - t2_a1[-1]
+        t2_a1 = t2_a1[["date", "symbol", "p_diff"]]
+        selected = two_stage_select(
+            l1_test[["date", "symbol", "score"]], t2_a1, "p_diff", top_m, k_a1,
+        )
+        enriched = selected.merge(l1_test, on=["date", "symbol"], how="inner").merge(
+            t2_a1, on=["date", "symbol"], how="inner"
+        )
+        rows = []
+        for date, group in enriched.groupby("date"):
+            ranked = group.sort_values("p_diff", ascending=False).reset_index(drop=True)
+            for pos, r in ranked.iterrows():
+                rows.append({
+                    "t": date.strftime("%Y-%m-%d"), "h": h, "hang": pos + 1, "ma": r["symbol"],
+                    "diem_xep_hang": float(r["score"]), "diem_xu_huong": float(r["p_diff"]),
+                })
+        topk_a1_frames.append(pd.DataFrame(rows))
 
-            # S8 (D109, D113): bảng kết quả cho ket_qua(), tái dùng l1_test/t2_a1 vừa tính ở trên.
-            momentum_scores = momentum_test_scores()
-            test_results = build_system_results_table(
-                l1_test[["date", "symbol", "score"]], t2_a1, labels_h, universe, splits,
-                momentum_scores, rebalance_dates, cfg,
-            )
+        # S8 (D109, D113; mở rộng mọi h ở D144): bảng kết quả cho ket_qua(), tái dùng l1_test/t2_a1.
+        rebalance_dates_h = build_rebalance_schedule(test_start_date, test_end_date, calendar, h=h)
+        test_results_frames.append(build_system_results_table(
+            l1_test[["date", "symbol", "score"]], t2_a1, labels_h, universe, splits,
+            momentum_scores, rebalance_dates_h, cfg, h=h,
+        ))
 
     rank_scores = pd.concat(rank_frames, ignore_index=True)
     trend_scores = pd.concat(trend_frames, ignore_index=True)
+    topk_a1 = pd.concat(topk_a1_frames, ignore_index=True)
+    test_results = pd.concat(test_results_frames, ignore_index=True)
 
     listed = load_listed_stocks().rename(columns={"symbol": "ma", "exchange": "san"})
     all_ma = sorted(set(rank_scores["ma"]))
@@ -237,10 +246,15 @@ if __name__ == "__main__":
     from vnrank.system.read_functions import ket_qua, nap_artefact, xep_hang, xu_huong
 
     nap_artefact(artefact)
-    ngay_mau = artefact["topk_a1"]["t"].max()
+    topk_h5 = artefact["topk_a1"][artefact["topk_a1"]["h"] == 5]
+    ngay_mau = topk_h5["t"].max()
     print("xep_hang (h=5, K=10, ngay cuoi):", xep_hang(ngay_mau, 5, 10))
-    ma_mau = artefact["topk_a1"].iloc[0]["ma"]
+    ma_mau = topk_h5.iloc[0]["ma"]
     print(f"xu_huong ({ma_mau}, h=5, ngay cuoi):", xu_huong(ma_mau, ngay_mau, 5))
-    print("xep_hang (h=10, phai loi ro rang):", xep_hang(ngay_mau, 10, 10))
     print("ket_qua (h=5, K=10, co so):", ket_qua(5, 10, "cơ sở"))
-    print("ket_qua (h=10, phai loi ro rang):", ket_qua(10, 10, "cơ sở"))
+    # D144: h=10/21 nay cung tra ket qua that (mo rong minh hoa), khong con bao loi nua.
+    for h_khac in (10, 21):
+        topk_h = artefact["topk_a1"][artefact["topk_a1"]["h"] == h_khac]
+        ngay_h = topk_h["t"].max()
+        print(f"xep_hang (h={h_khac}, K=10, ngay cuoi):", xep_hang(ngay_h, h_khac, 10))
+        print(f"ket_qua (h={h_khac}, K=10, co so):", ket_qua(h_khac, 10, "cơ sở"))

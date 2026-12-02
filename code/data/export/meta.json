@@ -1,0 +1,32 @@
+{
+  "phien_ban": "v20261002-62be064b",
+  "ma_bam": "62be064bc638d00123a58c4e7cbf7d7f959a6e963e464c20314489e9154cbeb9",
+  "tu_ngay": "2025-04-01",
+  "den_ngay": "2026-10-02",
+  "kich_thuoc": {
+    "symbols": {
+      "dong": 232,
+      "kb": 2.2
+    },
+    "rank_scores": {
+      "dong": 168288,
+      "kb": 6538.2
+    },
+    "trend_scores": {
+      "dong": 162612,
+      "kb": 12204.4
+    },
+    "topk_a1": {
+      "dong": 22500,
+      "kb": 1463.2
+    },
+    "test_results": {
+      "dong": 81,
+      "kb": 9.9
+    },
+    "prices_test": {
+      "dong": 85066,
+      "kb": 3796.0
+    }
+  }
+}
